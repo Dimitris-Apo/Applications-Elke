@@ -1,0 +1,12 @@
+{% extends 'accounts/afterbase.html' %}
+{% load i18n %}
+{% block middle %}
+
+<div class="alert alert-danger">
+   <div class="email-message">
+   {% trans 'Ο σύνδεσμος εγγραφής έχει λήξει ή έχει ήδη χρησιμοποιηθεί.' %} <br>
+   <a href = "{% url 'register' %}"> {% trans 'Ζητήστε νέο σύνδεσμο' %} </a>
+   </div>
+</div>
+
+{% endblock %}

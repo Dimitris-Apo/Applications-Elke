@@ -1,0 +1,9 @@
+{% autoescape off %}Γειά σας {{ application.candidate.first_name }},
+
+Η κατάσταση της αίτησής σας στο πρόγραμμα "{{ application.program.title }}" είναι πλέον: {{ application.get_status_display }}.
+
+Μπορείτε να δείτε την αίτησή σας εδώ:
+{{ url }}
+
+ΕΛΚΕ Χαροκοπείου Πανεπιστημίου
+{% endautoescape %}

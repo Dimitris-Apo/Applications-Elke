@@ -1,0 +1,42 @@
+{% extends 'accounts/afterbase.html' %}
+{% load i18n %}
+{% load crispy_forms_tags %}
+{% block middle %}
+<h4> {% trans 'Διαχείριση αιτήσεων' %} </h4>
+<br>
+<form method="get" class="form-row align-items-end">
+  <div class="col-md-4">{{ form.status|as_crispy_field }}</div>
+  <div class="col-md-6">{{ form.program|as_crispy_field }}</div>
+  <div class="col-md-2 form-group"><button type="submit" class="btn btn-primary btn-block"> {% trans 'Φίλτρο' %} </button></div>
+</form>
+
+{% if applications %}
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>{% trans 'Πρόγραμμα' %}</th>
+        <th>{% trans 'Υποψήφιος' %}</th>
+        <th>{% trans 'Ημερομηνία υποβολής' %}</th>
+        <th>{% trans 'Κατάσταση' %}</th>
+        <th>{% trans 'Μέση βαθμολογία' %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for application in applications %}
+      <tr>
+        <td>{{ application.program.code }}</td>
+        <td><a href="{% url 'applications:manage_detail' application.pk %}">{{ application.candidate.first_name }} {{ application.candidate.last_name }}</a></td>
+        <td>{{ application.submitted_at|date:'d/m/Y H:i' }}</td>
+        <td><span class="badge {{ application.status_badge }}">{{ application.get_status_display }}</span></td>
+        <td>{% if application.evaluation_count %}{{ application.average_score|floatformat:1 }} ({{ application.evaluation_count }}){% else %}-{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include 'applications/_pagination.html' with page=applications %}
+{% else %}
+<p class="text-muted"> {% trans 'Δεν βρέθηκαν αιτήσεις.' %} </p>
+{% endif %}
+{% endblock %}

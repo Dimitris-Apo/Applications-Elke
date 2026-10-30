@@ -1,0 +1,39 @@
+{% extends 'accounts/afterbase.html' %}
+{% load i18n %}
+{% block middle %}
+<h4> {{ program.title }} </h4>
+<p class="text-muted"> {{ program.code }} </p>
+<p> {{ program.description|linebreaksbr }} </p>
+<p> {% trans 'Προθεσμία υποβολής:' %} <strong>{{ program.deadline|date:'d/m/Y H:i' }}</strong> </p>
+
+{% if not user.is_authenticated %}
+  <a class="btn btn-primary" href="{% url 'login' %}?next={% url 'applications:program_detail' program.pk %}"> {% trans 'Συνδεθείτε για να υποβάλετε αίτηση' %} </a>
+{% else %}
+  {% if program.application_template %}
+  <p><a href="{% url 'applications:program_template' program.pk %}"> {% trans 'Λήψη υποδείγματος εγγράφου αίτησης' %} </a></p>
+  {% endif %}
+
+  {% if application %}
+  <div class="alert alert-info">
+    {% trans 'Έχετε ήδη υποβάλει αίτηση σε αυτό το πρόγραμμα.' %}
+    <a href="{% url 'applications:application_detail' application.pk %}"> {% trans 'Δείτε την αίτησή σας' %} </a>
+  </div>
+  {% elif not program.is_open %}
+  <div class="alert alert-warning"> {% trans 'Η προθεσμία υποβολής έχει λήξει.' %} </div>
+  {% elif user.has_complete_profile and has_study_certificate %}
+  <a class="btn btn-primary" href="{% url 'applications:apply' program.pk %}"> {% trans 'Υποβολή αίτησης' %} </a>
+  {% else %}
+  <div class="alert alert-warning">
+    {% trans 'Πριν υποβάλετε αίτηση χρειάζεται:' %}
+    <ul class="mb-0">
+      {% if not user.has_complete_profile %}
+      <li><a href="{% url 'profile' %}"> {% trans 'να συμπληρώσετε τα προσωπικά σας στοιχεία' %} </a></li>
+      {% endif %}
+      {% if not has_study_certificate %}
+      <li><a href="{% url 'applications:portfolio' %}"> {% trans 'να καταχωρήσετε τουλάχιστον ένα πιστοποιητικό σπουδών' %} </a></li>
+      {% endif %}
+    </ul>
+  </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'accounts/afterbase.html' %}
+{% load i18n %}
+{% block middle %}
+
+<div class="alert alert-success">
+   <div class="email-message">
+   {% blocktrans %}Αν η διεύθυνση {{ email }} δεν είναι ήδη εγγεγραμμένη, θα λάβετε σε λίγο ένα e-mail με σύνδεσμο μίας χρήσης για να ολοκληρώσετε την εγγραφή σας.{% endblocktrans %}
+   </div>
+</div>
+
+{% endblock %}

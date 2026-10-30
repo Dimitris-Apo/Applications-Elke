@@ -1,0 +1,8 @@
+{% extends 'accounts/afterbase.html' %}
+{% load i18n %}
+{% block middle %}
+<h4> {% trans 'Η αίτησή μου' %} </h4>
+<br>
+{% include 'applications/_application_summary.html' %}
+<a href="{% url 'applications:my_applications' %}"> {% trans 'Επιστροφή στις αιτήσεις μου' %} </a>
+{% endblock %}

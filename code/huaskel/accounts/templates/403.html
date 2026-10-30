@@ -1,0 +1,12 @@
+{% extends 'accounts/afterbase.html' %}
+{% load i18n %}
+{% block middle %}
+
+<div class="alert alert-danger">
+   <div class="email-message">
+   {% trans 'Δεν έχετε πρόσβαση σε αυτή τη σελίδα.' %} <br>
+   <a href = "{% url 'index' %}"> {% trans 'Επιστροφή στην αρχική σελίδα' %} </a>
+   </div>
+</div>
+
+{% endblock %}

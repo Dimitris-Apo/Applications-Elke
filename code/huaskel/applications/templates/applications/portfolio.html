@@ -1,0 +1,31 @@
+{% extends 'accounts/afterbase.html' %}
+{% load i18n %}
+{% block middle %}
+<h4> {% trans 'Τα προσόντα μου' %} </h4>
+<p class="text-muted"> {% trans 'Καταχωρήστε τα μία φορά και επιλέξτε ποια θα επισυνάψετε σε κάθε αίτηση.' %} </p>
+
+{% for section in sections %}
+<div class="card mb-3">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <strong>{{ section.label }}</strong>
+    <a class="btn btn-sm btn-primary" href="{% url 'applications:portfolio_add' section.kind %}"> {% trans 'Προσθήκη' %} </a>
+  </div>
+  <ul class="list-group list-group-flush">
+    {% for item in section.items %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <span>
+        {{ item }}
+        {% if item.document %}<a href="{% url 'applications:document_file' section.kind item.pk %}" target="_blank">{% trans 'Προβολή PDF' %}</a>{% endif %}
+      </span>
+      <form method="post" action="{% url 'applications:portfolio_delete' section.kind item.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-outline-danger"> {% trans 'Διαγραφή' %} </button>
+      </form>
+    </li>
+    {% empty %}
+    <li class="list-group-item text-muted"> {% trans 'Καμία καταχώριση' %} </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}
+{% endblock %}

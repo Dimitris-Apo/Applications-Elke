@@ -1,0 +1,43 @@
+{% load static %}
+{% load i18n %}
+
+<nav class = "navbar navbar-expand-md flex-wrap">
+  <a class = "navbar-brand" href="{% url 'index' %}"> <img src="{% static 'accounts/images/hualogo.png' %}" width="40px" </img> </a>
+  <ul class="navbar-nav flex-row flex-wrap mr-auto">
+    <li class="nav-item"><a class="nav-link" href="{% url 'applications:programs' %}">{% trans 'Προγράμματα' %}</a></li>
+    {% if user.is_authenticated %}
+    <li class="nav-item"><a class="nav-link" href="{% url 'applications:my_applications' %}">{% trans 'Οι αιτήσεις μου' %}</a></li>
+    <li class="nav-item"><a class="nav-link" href="{% url 'applications:portfolio' %}">{% trans 'Τα προσόντα μου' %}</a></li>
+    {% if user.is_evaluator %}
+    <li class="nav-item"><a class="nav-link" href="{% url 'applications:evaluation_list' %}">{% trans 'Αξιολόγηση' %}</a></li>
+    {% endif %}
+    {% if user.is_elke %}
+    <li class="nav-item"><a class="nav-link" href="{% url 'applications:manage_list' %}">{% trans 'Διαχείριση αιτήσεων' %}</a></li>
+    <li class="nav-item"><a class="nav-link" href="{% url 'applications:manage_programs' %}">{% trans 'Διαχείριση προγραμμάτων' %}</a></li>
+    {% endif %}
+    {% else %}
+    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">{% trans 'Είσοδος' %}</a></li>
+    <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">{% trans 'Εγγραφή' %}</a></li>
+    {% endif %}
+  </ul>
+  {% if user.is_authenticated %}
+  <span class="navbar-text navbar-text-username">
+    <a class="navbar-username" href="{% url 'profile' %}"> <i> {{ request.user.username }} </i> </a>
+  </span>
+  <a class="nav-link" href="{% url 'logout' %}">{% trans 'Έξοδος' %}</a>
+  {% endif %}
+  <span class="navbar-text">
+  <form class="navbar-form pull-left" action="{% url 'set_language' %}" method="post">{% csrf_token %}
+  <input class="form-control-sm" name="next" type="hidden" value="{{ redirect_to }}">
+  <input class="form-control-sm" name="language" type="hidden" value="el">
+  <button type="submit" class="navbar-flag btn btn-flag bg-transparent"> <span class="flag-icon flag-icon-gr"> </span> </button>
+  </form>
+  </span>
+  <span class="navbar-text">
+  <form class="navbar-form pull-left" action="{% url 'set_language' %}" method="post">{% csrf_token %}
+  <input class="form-control-sm" name="next" type="hidden" value="{{ redirect_to }}">
+  <input class="form-control-sm" name="language" type="hidden" value="en">
+  <button type="submit" class="navbar-flag btn btn-flag bg-transparent"> <span class="flag-icon flag-icon-gb"> </span> </button>
+  </form>
+  </span>
+</nav>

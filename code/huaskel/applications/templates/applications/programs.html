@@ -1,0 +1,18 @@
+{% extends 'accounts/afterbase.html' %}
+{% load i18n %}
+{% block middle %}
+<h4> {% trans 'Ανοιχτά προγράμματα' %} </h4>
+<br>
+{% for program in programs %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title"><a href="{% url 'applications:program_detail' program.pk %}">{{ program.title }}</a></h5>
+    <h6 class="card-subtitle text-muted mb-2">{{ program.code }}</h6>
+    <p class="card-text">{{ program.description|truncatewords:40 }}</p>
+    <p class="card-text"><small>{% trans 'Προθεσμία υποβολής:' %} {{ program.deadline|date:'d/m/Y H:i' }}</small></p>
+  </div>
+</div>
+{% empty %}
+<p class="text-muted"> {% trans 'Δεν υπάρχουν ανοιχτά προγράμματα αυτή τη στιγμή.' %} </p>
+{% endfor %}
+{% endblock %}

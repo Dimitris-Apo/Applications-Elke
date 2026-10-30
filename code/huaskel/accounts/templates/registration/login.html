@@ -1,0 +1,54 @@
+{% extends 'accounts/base.html' %}
+{% load i18n %}
+{% load crispy_forms_tags %}
+{% block middle %}
+
+{% if form.non_field_errors %}
+<div class="alert alert-danger">
+  <strong>Oops!</strong> {% trans 'Δεν δώσατε σωστό συνδυασμό ονόματος χρήστη και συνθηματικού' %}
+</div>
+{% endif %}
+
+{% if next %}
+    {% if user.is_authenticated %}
+    <div class="alert alert-danger">
+      <strong>Oops!</strong> {% trans 'Είστε ήδη συνδεδεμένος.' %}
+    </div>
+
+    {% else %}
+    <div class="alert alert-primary">
+      {% trans 'Παρακαλούμε συνδεθείτε με τον λογαριασμό σας.' %}
+    </div>
+
+    {% endif %}
+{% endif %}
+
+<form method="post" action="{% url 'login' %}">
+  {% csrf_token %}
+  <div class="container">
+    <div class="login-box">
+    {{ form.username|as_crispy_field }}
+    {{ form.password|as_crispy_field }}
+    <table style="width:100%">
+    <tr>
+      <td class="forgot-create" style="width=70%">
+        <a class="btn btn-danger" role = "button" href="{% url 'password_reset' %}" >
+           {% trans 'Ξέχασα τον κωδικό μου!' %}
+        </a>
+      </td>
+    <td style="widht=30%" class="align-middle">
+      <div class="text-right">
+      <input class="btn btn-primary" type="submit" value="{% trans 'Εισοδος' %}"> </input>
+      </div>
+    </td>
+    </tr>
+    </table>
+    <input type="hidden" name="next" value="{{ next }}">
+    <p class="login-label mt-3 mb-0"><a class="text-white" href="{% url 'register' %}">{% trans 'Δεν έχετε λογαριασμό; Εγγραφείτε' %}</a></p>
+
+    </div>
+  </div>
+</form>
+
+
+{% endblock %}

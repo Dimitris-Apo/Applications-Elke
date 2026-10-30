@@ -1,0 +1,31 @@
+{% extends 'accounts/afterbase.html' %}
+{% load i18n %}
+{% block middle %}
+<h4> {% trans 'Αιτήσεις προς αξιολόγηση' %} </h4>
+<br>
+{% if applications %}
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>{% trans 'Πρόγραμμα' %}</th>
+        <th>{% trans 'Υποψήφιος' %}</th>
+        <th>{% trans 'Η βαθμολογία μου' %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for application in applications %}
+      <tr>
+        <td>{{ application.program }}</td>
+        <td><a href="{% url 'applications:evaluation_detail' application.pk %}">{{ application.candidate.first_name }} {{ application.candidate.last_name }}</a></td>
+        <td>{% if application.my_score is None %}<span class="text-muted">{% trans 'Εκκρεμεί' %}</span>{% else %}{{ application.my_score }}{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include 'applications/_pagination.html' with page=applications %}
+{% else %}
+<p class="text-muted"> {% trans 'Δεν υπάρχουν αιτήσεις προς αξιολόγηση.' %} </p>
+{% endif %}
+{% endblock %}

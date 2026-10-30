@@ -1,0 +1,34 @@
+{% extends 'accounts/afterbase.html' %}
+{% load i18n %}
+{% block middle %}
+<h4> {% trans 'Οι αιτήσεις μου' %} </h4>
+<br>
+{% if applications %}
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>{% trans 'Πρόγραμμα' %}</th>
+        <th>{% trans 'Ημερομηνία υποβολής' %}</th>
+        <th>{% trans 'Κατάσταση' %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for application in applications %}
+      <tr>
+        <td><a href="{% url 'applications:application_detail' application.pk %}">{{ application.program }}</a></td>
+        <td>{{ application.submitted_at|date:'d/m/Y H:i' }}</td>
+        <td><span class="badge {{ application.status_badge }}">{{ application.get_status_display }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include 'applications/_pagination.html' with page=applications %}
+{% else %}
+<p class="text-muted">
+  {% trans 'Δεν έχετε υποβάλει καμία αίτηση.' %}
+  <a href="{% url 'applications:programs' %}"> {% trans 'Δείτε τα ανοιχτά προγράμματα' %} </a>
+</p>
+{% endif %}
+{% endblock %}

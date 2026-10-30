@@ -1,0 +1,95 @@
+from django import forms
+from django.utils.translation import gettext_lazy as _
+from .models import (Application, Evaluation, LanguageCertificate, Program, Publication,
+                     SeminarCertificate, StudyCertificate)
+
+class programForm(forms.ModelForm):
+    """
+    Form for creating and editing a programme
+    """
+    deadline = forms.DateTimeField(
+        label = _('Προθεσμία υποβολής'), input_formats = ['%Y-%m-%dT%H:%M'],
+        widget = forms.DateTimeInput(format = '%Y-%m-%dT%H:%M', attrs = {'type': 'datetime-local'}))
+
+    class Meta:
+        model = Program
+        fields = ['title', 'code', 'description', 'deadline', 'application_template', 'is_active']
+        widgets = {'description': forms.Textarea(attrs = {'rows': 5})}
+
+class studyCertificateForm(forms.ModelForm):
+    class Meta:
+        model = StudyCertificate
+        fields = ['title', 'institution', 'year', 'document']
+
+class seminarCertificateForm(forms.ModelForm):
+    class Meta:
+        model = SeminarCertificate
+        fields = ['title', 'organizer', 'year', 'document']
+
+class publicationForm(forms.ModelForm):
+    class Meta:
+        model = Publication
+        fields = ['title', 'authors', 'venue', 'year', 'url', 'document']
+
+class languageCertificateForm(forms.ModelForm):
+    class Meta:
+        model = LanguageCertificate
+        fields = ['language', 'level', 'title', 'document']
+
+# The kinds of qualification, as they appear in the URLs
+PORTFOLIO_FORMS = {
+    'studies': studyCertificateForm,
+    'seminars': seminarCertificateForm,
+    'publications': publicationForm,
+    'languages': languageCertificateForm,
+}
+
+class applicationForm(forms.ModelForm):
+    """
+    Form for applying to a programme, the candidate only picks from
+    his or her own qualifications
+    """
+    class Meta:
+        model = Application
+        fields = ['application_document', 'study_certificates', 'seminar_certificates',
+                  'publications', 'language_certificates', 'comments']
+        widgets = {
+            'study_certificates': forms.CheckboxSelectMultiple,
+            'seminar_certificates': forms.CheckboxSelectMultiple,
+            'publications': forms.CheckboxSelectMultiple,
+            'language_certificates': forms.CheckboxSelectMultiple,
+            'comments': forms.Textarea(attrs = {'rows': 4}),
+        }
+
+    def __init__(self, *args, candidate, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['study_certificates'].queryset = candidate.studycertificates.all()
+        self.fields['seminar_certificates'].queryset = candidate.seminarcertificates.all()
+        self.fields['publications'].queryset = candidate.publications.all()
+        self.fields['language_certificates'].queryset = candidate.languagecertificates.all()
+
+class statusForm(forms.ModelForm):
+    """
+    Form for changing the status of an application
+    """
+    class Meta:
+        model = Application
+        fields = ['status']
+
+class applicationFilterForm(forms.Form):
+    """
+    Form for narrowing down the list of applications
+    """
+    status = forms.ChoiceField(label = _('Κατάσταση'), required = False,
+                               choices = [('', _('Όλες'))] + Application.Status.choices)
+    program = forms.ModelChoiceField(label = _('Πρόγραμμα'), required = False, empty_label = _('Όλα'),
+                                     queryset = Program.objects.all())
+
+class evaluationForm(forms.ModelForm):
+    """
+    Form for the score and comments of an evaluator
+    """
+    class Meta:
+        model = Evaluation
+        fields = ['score', 'comments']
+        widgets = {'comments': forms.Textarea(attrs = {'rows': 4})}

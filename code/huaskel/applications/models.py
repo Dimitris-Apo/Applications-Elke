@@ -1,0 +1,246 @@
+from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator, MaxValueValidator, MinValueValidator
+from django.db import models
+from django.db.models.signals import post_delete
+from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+import os
+import uuid
+
+MAX_UPLOAD_SIZE = 10 * 1024 * 1024
+
+def validate_upload_size(file):
+    if file.size > MAX_UPLOAD_SIZE:
+        raise ValidationError(_('Το αρχείο δεν μπορεί να ξεπερνά τα 10 MB.'))
+
+def validate_pdf(file):
+    """
+    Check the actual content of the file, the extension alone proves nothing
+    """
+    validate_upload_size(file)
+    file.seek(0)
+    header = file.read(5)
+    file.seek(0)
+    if header != b'%PDF-':
+        raise ValidationError(_('Το αρχείο δεν είναι έγκυρο PDF.'))
+
+PDF_VALIDATORS = [FileExtensionValidator(['pdf']), validate_pdf]
+
+def validate_year(value):
+    if not 1950 <= value <= timezone.now().year:
+        raise ValidationError(_('Δώστε ένα έγκυρο έτος.'))
+
+def document_path(instance, filename):
+    """
+    Random names keep the stored files unguessable and free of user input
+    """
+    return 'documents/%s/%s.pdf' % (instance.candidate_id, uuid.uuid4().hex)
+
+def program_template_path(instance, filename):
+    return 'programs/%s%s' % (uuid.uuid4().hex, os.path.splitext(filename)[1].lower())
+
+
+class ProgramQuerySet(models.QuerySet):
+
+    def open(self):
+        return self.filter(is_active = True, deadline__gte = timezone.now())
+
+
+class Program(models.Model):
+    """
+    A research project or programme of ELKE that accepts applications
+    """
+    title = models.CharField(_('Τίτλος έργου ή προγράμματος'), max_length = 300)
+    code = models.CharField(_('Κωδικός έργου'), max_length = 50, unique = True)
+    description = models.TextField(_('Περιγραφή'), blank = True)
+    deadline = models.DateTimeField(_('Προθεσμία υποβολής'), db_index = True)
+    application_template = models.FileField(
+        _('Υπόδειγμα εγγράφου αίτησης'), upload_to = program_template_path, blank = True,
+        validators = [FileExtensionValidator(['pdf', 'doc', 'docx']), validate_upload_size],
+        help_text = _('Το έγγραφο που θα κατεβάσουν, θα συμπληρώσουν και θα ανεβάσουν οι υποψήφιοι.'))
+    is_active = models.BooleanField(_('Δημοσιευμένο'), default = True)
+    created_at = models.DateTimeField(auto_now_add = True)
+
+    objects = ProgramQuerySet.as_manager()
+
+    class Meta:
+        ordering = ['deadline']
+        verbose_name = _('Πρόγραμμα')
+        verbose_name_plural = _('Προγράμματα')
+
+    def __str__(self):
+        return '%s - %s' % (self.code, self.title)
+
+    @property
+    def is_open(self):
+        return self.is_active and self.deadline >= timezone.now()
+
+
+class CandidateDocument(models.Model):
+    """
+    A qualification the candidate keeps once and attaches to any application
+    """
+    candidate = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete = models.CASCADE, related_name = '%(class)ss')
+    created_at = models.DateTimeField(auto_now_add = True)
+
+    class Meta:
+        abstract = True
+        ordering = ['-created_at']
+
+
+class StudyCertificate(CandidateDocument):
+    title = models.CharField(_('Τίτλος σπουδών'), max_length = 300)
+    institution = models.CharField(_('Ίδρυμα'), max_length = 300)
+    year = models.PositiveSmallIntegerField(_('Έτος απόκτησης'), validators = [validate_year])
+    document = models.FileField(_('Πιστοποιητικό (PDF)'), upload_to = document_path, validators = PDF_VALIDATORS)
+
+    class Meta(CandidateDocument.Meta):
+        verbose_name = _('Πιστοποιητικό σπουδών')
+        verbose_name_plural = _('Πιστοποιητικά σπουδών')
+
+    def __str__(self):
+        return '%s, %s (%s)' % (self.title, self.institution, self.year)
+
+
+class SeminarCertificate(CandidateDocument):
+    title = models.CharField(_('Τίτλος σεμιναρίου'), max_length = 300)
+    organizer = models.CharField(_('Φορέας'), max_length = 300)
+    year = models.PositiveSmallIntegerField(_('Έτος'), validators = [validate_year])
+    document = models.FileField(_('Βεβαίωση (PDF)'), upload_to = document_path, validators = PDF_VALIDATORS)
+
+    class Meta(CandidateDocument.Meta):
+        verbose_name = _('Πιστοποίηση από σεμινάριο')
+        verbose_name_plural = _('Πιστοποιήσεις από σεμινάρια')
+
+    def __str__(self):
+        return '%s, %s (%s)' % (self.title, self.organizer, self.year)
+
+
+class Publication(CandidateDocument):
+    title = models.CharField(_('Τίτλος δημοσίευσης'), max_length = 500)
+    authors = models.CharField(_('Συγγραφείς'), max_length = 500)
+    venue = models.CharField(_('Περιοδικό ή συνέδριο'), max_length = 300)
+    year = models.PositiveSmallIntegerField(_('Έτος'), validators = [validate_year])
+    url = models.URLField(_('Σύνδεσμος ή DOI'), blank = True)
+    document = models.FileField(_('Δημοσίευση (PDF)'), upload_to = document_path, validators = PDF_VALIDATORS, blank = True)
+
+    class Meta(CandidateDocument.Meta):
+        verbose_name = _('Επιστημονική δημοσίευση')
+        verbose_name_plural = _('Επιστημονικές δημοσιεύσεις')
+
+    def __str__(self):
+        return '%s, %s (%s)' % (self.title, self.venue, self.year)
+
+
+class LanguageCertificate(CandidateDocument):
+
+    class Level(models.TextChoices):
+        A1 = 'A1', 'A1'
+        A2 = 'A2', 'A2'
+        B1 = 'B1', 'B1'
+        B2 = 'B2', 'B2'
+        C1 = 'C1', 'C1'
+        C2 = 'C2', 'C2'
+
+    language = models.CharField(_('Γλώσσα'), max_length = 100)
+    level = models.CharField(_('Επίπεδο'), max_length = 2, choices = Level.choices)
+    title = models.CharField(_('Τίτλος πτυχίου'), max_length = 300)
+    document = models.FileField(_('Πτυχίο (PDF)'), upload_to = document_path, validators = PDF_VALIDATORS)
+
+    class Meta(CandidateDocument.Meta):
+        verbose_name = _('Πτυχίο ξένης γλώσσας')
+        verbose_name_plural = _('Πτυχία ξένων γλωσσών')
+
+    def __str__(self):
+        return '%s %s, %s' % (self.language, self.level, self.title)
+
+
+class ApplicationQuerySet(models.QuerySet):
+
+    def for_evaluator(self, user):
+        """
+        Evaluators only reach applications approved for evaluation, and
+        never their own
+        """
+        return self.filter(status = Application.Status.UNDER_EVALUATION).exclude(candidate = user)
+
+
+class Application(models.Model):
+
+    class Status(models.TextChoices):
+        SUBMITTED = 'submitted', _('Υποβλήθηκε')
+        UNDER_EVALUATION = 'under_evaluation', _('Σε αξιολόγηση')
+        APPROVED = 'approved', _('Εγκρίθηκε')
+        REJECTED = 'rejected', _('Απορρίφθηκε')
+
+    program = models.ForeignKey(Program, on_delete = models.PROTECT, related_name = 'applications', verbose_name = _('Πρόγραμμα'))
+    candidate = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete = models.CASCADE, related_name = 'applications')
+    status = models.CharField(_('Κατάσταση'), max_length = 20, choices = Status.choices, default = Status.SUBMITTED, db_index = True)
+    application_document = models.FileField(_('Έγγραφο αίτησης (PDF)'), upload_to = document_path, validators = PDF_VALIDATORS)
+    study_certificates = models.ManyToManyField(StudyCertificate, related_name = 'applications', verbose_name = _('Πιστοποιητικά σπουδών'))
+    seminar_certificates = models.ManyToManyField(SeminarCertificate, related_name = 'applications', blank = True, verbose_name = _('Πιστοποιήσεις από σεμινάρια'))
+    publications = models.ManyToManyField(Publication, related_name = 'applications', blank = True, verbose_name = _('Επιστημονικές δημοσιεύσεις'))
+    language_certificates = models.ManyToManyField(LanguageCertificate, related_name = 'applications', blank = True, verbose_name = _('Πτυχία ξένων γλωσσών'))
+    comments = models.TextField(_('Επιπλέον σχόλια'), blank = True)
+    submitted_at = models.DateTimeField(_('Ημερομηνία υποβολής'), auto_now_add = True)
+    updated_at = models.DateTimeField(auto_now = True)
+
+    objects = ApplicationQuerySet.as_manager()
+
+    class Meta:
+        ordering = ['-submitted_at']
+        verbose_name = _('Αίτηση')
+        verbose_name_plural = _('Αιτήσεις')
+        constraints = [
+            models.UniqueConstraint(fields = ['program', 'candidate'], name = 'one_application_per_program'),
+        ]
+
+    def __str__(self):
+        return '%s: %s' % (self.candidate, self.program.code)
+
+    @property
+    def status_badge(self):
+        return {
+            self.Status.SUBMITTED: 'badge-secondary',
+            self.Status.UNDER_EVALUATION: 'badge-info',
+            self.Status.APPROVED: 'badge-success',
+            self.Status.REJECTED: 'badge-danger',
+        }[self.status]
+
+
+class Evaluation(models.Model):
+    """
+    The score and comments of one evaluator for one application
+    """
+    application = models.ForeignKey(Application, on_delete = models.CASCADE, related_name = 'evaluations')
+    evaluator = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete = models.PROTECT, related_name = 'evaluations')
+    score = models.PositiveSmallIntegerField(_('Βαθμολογία (0-100)'), validators = [MinValueValidator(0), MaxValueValidator(100)])
+    comments = models.TextField(_('Σχόλια'))
+    created_at = models.DateTimeField(auto_now_add = True)
+    updated_at = models.DateTimeField(auto_now = True)
+
+    class Meta:
+        ordering = ['created_at']
+        verbose_name = _('Αξιολόγηση')
+        verbose_name_plural = _('Αξιολογήσεις')
+        constraints = [
+            models.UniqueConstraint(fields = ['application', 'evaluator'], name = 'one_evaluation_per_evaluator'),
+        ]
+
+    def __str__(self):
+        return '%s: %s' % (self.application, self.score)
+
+
+def delete_stored_file(sender, instance, **kwargs):
+    """
+    Personal documents must not outlive the record they belong to
+    """
+    for field in instance._meta.concrete_fields:
+        if isinstance(field, models.FileField):
+            stored_file = getattr(instance, field.name)
+            if stored_file:
+                stored_file.delete(save = False)
+
+for model in (Program, StudyCertificate, SeminarCertificate, Publication, LanguageCertificate, Application):
+    post_delete.connect(delete_stored_file, sender = model)

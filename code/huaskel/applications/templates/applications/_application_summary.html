@@ -1,0 +1,39 @@
+{% load i18n %}
+{% with candidate=application.candidate %}
+<dl class="row">
+  <dt class="col-sm-4">{% trans 'Πρόγραμμα' %}</dt>
+  <dd class="col-sm-8">{{ application.program }}</dd>
+  <dt class="col-sm-4">{% trans 'Κατάσταση' %}</dt>
+  <dd class="col-sm-8"><span class="badge {{ application.status_badge }}">{{ application.get_status_display }}</span></dd>
+  <dt class="col-sm-4">{% trans 'Ημερομηνία υποβολής' %}</dt>
+  <dd class="col-sm-8">{{ application.submitted_at|date:'d/m/Y H:i' }}</dd>
+  <dt class="col-sm-4">{% trans 'Υποψήφιος' %}</dt>
+  <dd class="col-sm-8">{{ candidate.first_name }} {{ candidate.last_name }}</dd>
+  <dt class="col-sm-4">{% trans 'E-mail' %}</dt>
+  <dd class="col-sm-8">{{ candidate.email }}</dd>
+  <dt class="col-sm-4">{% trans 'Ημερομηνία γέννησης' %}</dt>
+  <dd class="col-sm-8">{{ candidate.date_of_birth|date:'d/m/Y' }}</dd>
+  <dt class="col-sm-4">{% trans 'Τηλέφωνο' %}</dt>
+  <dd class="col-sm-8">{{ candidate.phone }}</dd>
+  <dt class="col-sm-4">{% trans 'Διεύθυνση κατοικίας' %}</dt>
+  <dd class="col-sm-8">{{ candidate.address }}</dd>
+  <dt class="col-sm-4">{% trans 'Έγγραφο αίτησης' %}</dt>
+  <dd class="col-sm-8"><a href="{% url 'applications:application_file' application.pk %}" target="_blank">{% trans 'Προβολή PDF' %}</a></dd>
+  <dt class="col-sm-4">{% trans 'Επιπλέον σχόλια' %}</dt>
+  <dd class="col-sm-8">{{ application.comments|default:'-'|linebreaksbr }}</dd>
+</dl>
+
+{% for section in documents %}
+  {% if section.items %}
+  <h6> {{ section.label }} </h6>
+  <ul>
+    {% for item in section.items %}
+    <li>
+      {{ item }}
+      {% if item.document %}<a href="{% url 'applications:document_file' section.kind item.pk %}" target="_blank">{% trans 'Προβολή PDF' %}</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+{% endfor %}
+{% endwith %}
