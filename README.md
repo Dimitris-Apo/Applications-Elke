@@ -121,6 +121,47 @@ Bootstrap4 is pre-installed in the `accounts` templates. The Python module `djan
 - React (https://www.digitalocean.com/community/tutorials/build-a-to-do-application-using-django-and-react)
 
 
+### ELKE applications
+
+The `applications` app is the submission system for the research programmes of ELKE.
+
+#### Roles
+
+Authorization uses two Django groups, created by a migration:
+
+- `ELKE`: changes the status of applications, deletes them, manages programmes. Superusers have this role as well.
+- `Evaluators`: scores the applications that are in the `Σε αξιολόγηση` status, and only those.
+
+Everyone else is a candidate and only sees his or her own applications. To give someone a role, add the user to the group at the Django admin site. University users appear there after their first login.
+
+#### Candidates
+
+- `@hua.gr` users log in through LDAP and complete their phone, address and date of birth at their profile page.
+- External candidates register with a one-time link sent to their e-mail (`/accounts/register/`), which expires after 2 days. They log in against the Django user table and can reset their password from the login page.
+- Study certificates, seminars, publications and foreign language certificates are kept at `Τα προσόντα μου` and attached to each application. An entry that is attached to an application cannot be deleted.
+
+#### Configuration
+
+The site address and the SMTP server are set in `.env`, see `.env.template`. Without an `EMAIL_HOST` e-mails are only printed to the console of the `web` container. Set `SITE_URL` to the public address, it is used for the links in e-mails.
+
+#### Uploaded files
+
+Uploads are stored in `code/huaskel/media/` (`MEDIA_ROOT`) and are served only by Django views that check the permissions of the user. Never expose this folder through `nginx`. Keep `client_max_body_size` in `nginx/default.conf` above the size of the largest upload.
+
+#### Tests
+
+```bash
+docker exec web python3 /code/huaskel/manage.py test accounts applications
+```
+
+### Building behind a slow mirror
+
+`Dockerfile` downloads the Ubuntu packages from `gr.archive.ubuntu.com`. If this mirror is unavailable, pick another one:
+
+```bash
+docker-compose build --build-arg UBUNTU_MIRROR=archive.ubuntu.com web
+```
+
 ### Security
 
 Do not leave the application running while not working on the code, especially if you are using the development server (which is used by default) since the host's 80 port (and others) are exposed. Issue a `docker-compose down` if you are not developing!

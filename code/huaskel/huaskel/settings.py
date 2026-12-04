@@ -185,6 +185,8 @@ AUTH_LDAP_USER_ATTR_MAP = {
   'title' : AUTH_LDAP_TITLE
 }
 AUTH_LDAP_INTERNAL_DOMAIN = os.getenv('AUTH_LDAP_INTERNAL_DOMAIN')
+# Failed local logins fall through to LDAP, an unreachable server must not hang them
+AUTH_LDAP_CONNECTION_OPTIONS = {ldap.OPT_NETWORK_TIMEOUT: 5, ldap.OPT_TIMEOUT: 5}
 
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'applications:home'

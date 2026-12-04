@@ -1,10 +1,14 @@
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.forms import AuthenticationForm, PasswordResetForm
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
+from smtplib import SMTPException
 from .models import User
 from .passcomplexity import password_is_ok, password_policy
+import logging
+
+logger = logging.getLogger('huaskel')
 
 class externalMailField( forms.EmailField ):
 
@@ -15,7 +19,7 @@ class externalMailField( forms.EmailField ):
 
         super().validate(value)
         if '@hua.gr' in value:
-            raise ValidationError('Παρακαλούμε μην χρησιμοποιήσετε διεύθυνση @hua.gr')
+            raise ValidationError(_('Παρακαλούμε μην χρησιμοποιήσετε διεύθυνση @hua.gr'))
 
 class complexPassword( forms.CharField ):
 
@@ -36,6 +40,17 @@ class loginForm(AuthenticationForm):
     Form for login, users always sign in with their e-mail
     """
     username = forms.CharField(label = _('E-mail'), widget = forms.TextInput(attrs = {'autofocus': True}))
+
+class passwordResetForm(PasswordResetForm):
+    """
+    Form for password resets. The page says the same thing whether or not a
+    mail went out, so a failed mail is only logged
+    """
+    def send_mail(self, *args, **kwargs):
+        try:
+            super().send_mail(*args, **kwargs)
+        except (SMTPException, OSError):
+            logger.exception('Could not send a password reset e-mail')
 
 class profileForm(forms.ModelForm):
     """

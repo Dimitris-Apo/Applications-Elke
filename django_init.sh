@@ -1,11 +1,10 @@
 #!/bin/bash
-checkdb=$(nc -zv db 5432 2>&1)
-echo $checkdb
-while [[ $checkdb == *'failed'* ]]
+# The port opens before PostgreSQL accepts connections, e.g. while it recovers
+# after an unclean shutdown, so wait for a real connection
+until python3 -c "import os, psycopg2; psycopg2.connect(host=os.environ['DB_HOST'], user=os.environ['DB_USER'], password=os.environ['DB_PASSWORD'], dbname=os.environ['DB_NAME']).close()" 2>/dev/null
 do
   echo 'Waiting for data base to connect...'
   sleep 1
-  checkdb=$(nc -zv db 5432 2>&1)
 done
 
 # Make migrations if required

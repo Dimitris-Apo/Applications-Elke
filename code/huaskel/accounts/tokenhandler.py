@@ -74,7 +74,7 @@ def send_activation_token(token_pk):
     activation_url = build_confirmation_url(token.token)
     emailto = token.externalMail
     message = render_to_string(template, {'name' : token.username, 'email': emailto, 'token': activation_url})
-    email = EmailMessage(mail_subject, message, to=[emailto], from_email = settings.EMAIL_HOST_USER)
+    email = EmailMessage(mail_subject, message, to=[emailto], from_email = settings.DEFAULT_FROM_EMAIL)
     email.send()
 
 def send_reset_token(token_pk):
@@ -88,5 +88,5 @@ def send_reset_token(token_pk):
     reset_url = build_reset_url(token.token)
     emailto = token.externalMail
     message = render_to_string(template, {'name' : token.username, 'token': reset_url})
-    email = EmailMessage(mail_subject, message, to=[emailto], from_email = settings.EMAIL_HOST_USER)
+    email = EmailMessage(mail_subject, message, to=[emailto], from_email = settings.DEFAULT_FROM_EMAIL)
     email.send()

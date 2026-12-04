@@ -8,12 +8,6 @@ body {
   background: #09f;
 }
 
-.navbar-text-username {
-  color: #fff;
-  font-family: 'Dekko';
-  font-size: 1.2rem;
-}
-
 .navbar-flag {
   margin: 1px 1px 1px 1px;
   padding: 1px 1px 1px 1px;
@@ -41,10 +35,6 @@ body {
   justify-content: flex-end;
 }
 
-.navbar-username {
-  color: #fff;
-}
-
 .nav-link.sidelink {
   color: #00f;
   text-decoration: underline;
@@ -60,6 +50,7 @@ body {
   background-size: cover;
   background-position: center;
   position: relative;
+  min-height: 70vh;
 }
 
 .overlay {
@@ -180,7 +171,8 @@ body {
   padding: 0.2rem;
 }
 
-.login-label {
+.login-label,
+.login-box label {
   color: #fff;
 }
 

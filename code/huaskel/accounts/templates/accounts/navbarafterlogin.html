@@ -21,9 +21,7 @@
     {% endif %}
   </ul>
   {% if user.is_authenticated %}
-  <span class="navbar-text navbar-text-username">
-    <a class="navbar-username" href="{% url 'profile' %}"> <i> {{ request.user.username }} </i> </a>
-  </span>
+  <a class="nav-link" href="{% url 'profile' %}">{{ request.user.username }}</a>
   <a class="nav-link" href="{% url 'logout' %}">{% trans 'Έξοδος' %}</a>
   {% endif %}
   <span class="navbar-text">

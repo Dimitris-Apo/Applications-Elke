@@ -1,0 +1,11 @@
+# Uploaded documents are personal data and must never end up in an image
+code/huaskel/media
+
+# Secrets and local state
+.env
+.git
+data
+logs
+
+**/__pycache__
+**/*.pyc

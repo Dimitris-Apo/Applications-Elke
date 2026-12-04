@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-12-02 07:01+0000\n"
+"POT-Creation-Date: 2026-10-30 13:36+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,87 +18,768 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: huaskel/accounts/models.py:8
+#: accounts/forms.py:22
+msgid "Παρακαλούμε μην χρησιμοποιήσετε διεύθυνση @hua.gr"
+msgstr "Please do not use an @hua.gr address"
+
+#: accounts/forms.py:36
+msgid "Διεύθυνση ηλεκτρονικού ταχυδρομείου"
+msgstr "E-mail address"
+
+#: accounts/forms.py:42
+#: applications/templates/applications/_application_summary.html:12
+msgid "E-mail"
+msgstr ""
+
+#: accounts/forms.py:76
+msgid "Συνθηματικό"
+msgstr "Password"
+
+#: accounts/forms.py:77
+msgid "Επιβεβαίωση συνθηματικού"
+msgstr "Confirm password"
+
+#: accounts/forms.py:90
+msgid "Οι κωδικοί που δώσατε δεν ταιριάζουν, προσπαθήστε ξανά"
+msgstr "The passwords do not match, please try again"
+
+#: accounts/models.py:13
 msgid "username"
 msgstr ""
 
-#: huaskel/accounts/models.py:9
+#: accounts/models.py:14
 msgid "email address"
 msgstr ""
 
-#: huaskel/accounts/models.py:10
+#: accounts/models.py:15
 msgid "title"
 msgstr ""
 
-#: huaskel/accounts/models.py:11
+#: accounts/models.py:16
 msgid "department"
 msgstr ""
 
-#: huaskel/accounts/templates/accounts/profile.html:4
-msgid "Tα στοιχεία σας:"
-msgstr "Your information:"
+#: accounts/models.py:17
+#: applications/templates/applications/_application_summary.html:14
+msgid "Ημερομηνία γέννησης"
+msgstr "Date of birth"
 
-#: huaskel/accounts/templates/accounts/profile.html:6
+#: accounts/models.py:18
+#: applications/templates/applications/_application_summary.html:16
+msgid "Τηλέφωνο"
+msgstr "Phone"
+
+#: accounts/models.py:19
+#: applications/templates/applications/_application_summary.html:18
+msgid "Διεύθυνση κατοικίας"
+msgstr "Home address"
+
+#: accounts/templates/403.html:7
+msgid "Δεν έχετε πρόσβαση σε αυτή τη σελίδα."
+msgstr "You do not have access to this page."
+
+#: accounts/templates/403.html:8 accounts/templates/404.html:11
+msgid "Επιστροφή στην αρχική σελίδα"
+msgstr "Back to the home page"
+
+#: accounts/templates/404.html:7
+msgid "Η σελίδα δεν βρέθηκε."
+msgstr "Page not found."
+
+#: accounts/templates/404.html:9
+#, python-format
+msgid ""
+"Αν ήρθατε από σύνδεσμο σε e-mail, ελέγξτε ότι έχετε συνδεθεί με τον σωστό "
+"λογαριασμό. Τώρα είστε συνδεδεμένοι ως %(email)s."
+msgstr "If you followed a link from an e-mail, check that you are logged in with the right account. You are logged in as %(email)s."
+
+#: accounts/templates/accounts/afterbase.html:7
+#: accounts/templates/accounts/base.html:9
+#: accounts/templates/accounts/base.html:28
+msgid "Αιτήσεις ΕΛΚΕ"
+msgstr "ELKE Applications"
+
+#: accounts/templates/accounts/base.html:29
+msgid ""
+"Υποβολή αιτήσεων στα ερευνητικά προγράμματα του Χαροκοπείου Πανεπιστημίου"
+msgstr "Apply to the research programmes of Harokopio University"
+
+#: accounts/templates/accounts/base.html:31
+#: applications/templates/applications/programs.html:4
+msgid "Ανοιχτά προγράμματα"
+msgstr "Open programmes"
+
+#: accounts/templates/accounts/base.html:32
+#: accounts/templates/accounts/navbarafterlogin.html:19
+msgid "Είσοδος"
+msgstr "Log in"
+
+#: accounts/templates/accounts/base.html:33
+#: accounts/templates/accounts/navbarafterlogin.html:20 accounts/views.py:105
+msgid "Εγγραφή"
+msgstr "Register"
+
+#: accounts/templates/accounts/byebye.html:7
+msgid "Βγήκατε από το σύστημα. Καλή σας συνέχεια!"
+msgstr "You have logged out. Have a nice day!"
+
+#: accounts/templates/accounts/byebye.html:8
+msgid "Συνδεθείτε ξανά"
+msgstr "Log in again"
+
+#: accounts/templates/accounts/form_page.html:13
+#: applications/templates/applications/apply.html:30
+#: applications/templates/applications/evaluation_detail.html:15
+#: applications/templates/applications/manage_delete.html:11
+msgid "Ακύρωση"
+msgstr "Cancel"
+
+#: accounts/templates/accounts/navbarafterlogin.html:7
+#: applications/models.py:70
+msgid "Προγράμματα"
+msgstr "Programmes"
+
+#: accounts/templates/accounts/navbarafterlogin.html:9
+#: applications/templates/applications/my_applications.html:4
+msgid "Οι αιτήσεις μου"
+msgstr "My applications"
+
+#: accounts/templates/accounts/navbarafterlogin.html:10
+#: applications/templates/applications/portfolio.html:4
+msgid "Τα προσόντα μου"
+msgstr "My qualifications"
+
+#: accounts/templates/accounts/navbarafterlogin.html:12
+#: applications/models.py:225
+msgid "Αξιολόγηση"
+msgstr "Evaluation"
+
+#: accounts/templates/accounts/navbarafterlogin.html:15
+#: applications/templates/applications/manage_list.html:5
+msgid "Διαχείριση αιτήσεων"
+msgstr "Manage applications"
+
+#: accounts/templates/accounts/navbarafterlogin.html:16
+#: applications/templates/applications/manage_programs.html:5
+msgid "Διαχείριση προγραμμάτων"
+msgstr "Manage programmes"
+
+#: accounts/templates/accounts/navbarafterlogin.html:27
+msgid "Έξοδος"
+msgstr "Log out"
+
+#: accounts/templates/accounts/profile.html:7
+msgid "Tα στοιχεία σας:"
+msgstr "Your details:"
+
+#: accounts/templates/accounts/profile.html:9
 msgid "Όνομα λογαριασμού:"
 msgstr "Account name:"
 
-#: huaskel/accounts/templates/accounts/profile.html:7
-msgid "Όνομα χρήστη:"
-msgstr "Given name:"
+#: accounts/templates/accounts/profile.html:11
+msgid "Το ονοματεπώνυμό σας προέρχεται από τον ιδρυματικό σας λογαριασμό."
+msgstr "Your name comes from your university account."
 
-#: huaskel/accounts/templates/accounts/profile.html:11
-#: huaskel/accounts/templates/accounts/profile.html:18
-msgid "Δεν έχει οριστεί"
-msgstr "Undefined"
+#: accounts/templates/accounts/profile.html:16
+#: accounts/templates/registration/password_reset_confirm.html:12
+#: applications/templates/applications/evaluation_detail.html:14
+#: applications/views.py:160 applications/views.py:305
+msgid "Αποθήκευση"
+msgstr "Save"
 
-#: huaskel/accounts/templates/accounts/profile.html:14
-msgid "Επώνυμο χρήστη: "
-msgstr "Sirname: "
-
-#: huaskel/accounts/templates/accounts/profile.html:23
+#: accounts/templates/accounts/profile.html:20
 msgid "Έξοδος από το σύστημα"
-msgstr "Logout"
+msgstr "Log out of the system"
 
-#: huaskel/accounts/templates/registration/login.html:7
+#: accounts/templates/accounts/register_invalid.html:7
+msgid "Ο σύνδεσμος εγγραφής έχει λήξει ή έχει ήδη χρησιμοποιηθεί."
+msgstr "The registration link has expired or has already been used."
+
+#: accounts/templates/accounts/register_invalid.html:8
+#: accounts/templates/registration/password_reset_confirm.html:17
+msgid "Ζητήστε νέο σύνδεσμο"
+msgstr "Request a new link"
+
+#: accounts/templates/accounts/register_sent.html:7
+#, python-format
+msgid ""
+"Αν η διεύθυνση %(email)s δεν είναι ήδη εγγεγραμμένη, θα λάβετε σε λίγο ένα e-"
+"mail με σύνδεσμο μίας χρήσης για να ολοκληρώσετε την εγγραφή σας."
+msgstr "If %(email)s is not already registered, you will shortly receive an e-mail with a one-time link to complete your registration."
+
+#: accounts/templates/registration/login.html:8
 msgid "Δεν δώσατε σωστό συνδυασμό ονόματος χρήστη και συνθηματικού"
-msgstr ""
+msgstr "Incorrect e-mail or password"
 
-#: huaskel/accounts/templates/registration/login.html:14
+#: accounts/templates/registration/login.html:15
 msgid "Είστε ήδη συνδεδεμένος."
-msgstr ""
+msgstr "You are already logged in."
 
-#: huaskel/accounts/templates/registration/login.html:19
+#: accounts/templates/registration/login.html:20
 msgid "Παρακαλούμε συνδεθείτε με τον λογαριασμό σας."
-msgstr ""
+msgstr "Please log in with your account."
 
-#: huaskel/accounts/templates/registration/login.html:29
-msgid "Ε-mail:"
-msgstr ""
-
-#: huaskel/accounts/templates/registration/login.html:30
-msgid "το e-mail σας"
-msgstr ""
-
-#: huaskel/accounts/templates/registration/login.html:31
-msgid "Συνθηματικό"
-msgstr ""
-
-#: huaskel/accounts/templates/registration/login.html:32
-msgid "o μυστικός σας κωδικός"
-msgstr ""
-
-#: huaskel/accounts/templates/registration/login.html:38
+#: accounts/templates/registration/login.html:36
 msgid "Ξέχασα τον κωδικό μου!"
-msgstr ""
+msgstr "I forgot my password!"
 
-#: huaskel/accounts/templates/registration/login.html:43
+#: accounts/templates/registration/login.html:41
 msgid "Εισοδος"
-msgstr ""
+msgstr "Log in"
 
-#: huaskel/huaskel/settings.py:135
+#: accounts/templates/registration/login.html:47
+msgid "Δεν έχετε λογαριασμό; Εγγραφείτε"
+msgstr "No account? Register"
+
+#: accounts/templates/registration/password_reset_complete.html:7
+msgid "Ο κωδικός σας άλλαξε."
+msgstr "Your password has been changed."
+
+#: accounts/templates/registration/password_reset_complete.html:8
+msgid "Συνδεθείτε"
+msgstr "Log in"
+
+#: accounts/templates/registration/password_reset_confirm.html:8
+msgid "Ορισμός νέου κωδικού"
+msgstr "Set a new password"
+
+#: accounts/templates/registration/password_reset_confirm.html:16
+msgid "Ο σύνδεσμος έχει λήξει ή έχει ήδη χρησιμοποιηθεί."
+msgstr "The link has expired or has already been used."
+
+#: accounts/templates/registration/password_reset_done.html:7
+msgid ""
+"Αν η διεύθυνση αντιστοιχεί σε λογαριασμό, θα λάβετε σε λίγο ένα e-mail με "
+"οδηγίες."
+msgstr "If the address belongs to an account, you will shortly receive an e-mail with instructions."
+
+#: accounts/templates/registration/password_reset_form.html:7
+msgid "Ξέχασα τον κωδικό μου"
+msgstr "I forgot my password"
+
+#: accounts/templates/registration/password_reset_form.html:8
+msgid ""
+"Οι χρήστες @hua.gr αλλάζουν τον κωδικό τους μέσω του ιδρυματικού λογαριασμού."
+msgstr "@hua.gr users change their password through their university account."
+
+#: accounts/templates/registration/password_reset_form.html:12
+#: accounts/views.py:71 accounts/views.py:78
+msgid "Αποστολή συνδέσμου"
+msgstr "Send link"
+
+#: accounts/views.py:40
+msgid "Τα στοιχεία σας αποθηκεύτηκαν."
+msgstr "Your details have been saved."
+
+#: accounts/views.py:71 accounts/views.py:78
+msgid "Εγγραφή υποψηφίου"
+msgstr "Candidate registration"
+
+#: accounts/views.py:72
+msgid "Δεν ήταν δυνατή η αποστολή του e-mail. Προσπαθήστε ξανά αργότερα."
+msgstr "The e-mail could not be sent. Please try again later."
+
+#: accounts/views.py:79
+msgid ""
+"Θα λάβετε στο e-mail σας έναν σύνδεσμο μίας χρήσης για να ολοκληρώσετε την "
+"εγγραφή σας. Οι χρήστες @hua.gr δεν χρειάζεται να εγγραφούν, συνδέονται με "
+"τον ιδρυματικό τους λογαριασμό."
+msgstr "You will receive a one-time link by e-mail to complete your registration. @hua.gr users do not need to register, they log in with their university account."
+
+#: accounts/views.py:101
+msgid "Η εγγραφή σας ολοκληρώθηκε."
+msgstr "Your registration is complete."
+
+#: accounts/views.py:105
+msgid "Ολοκλήρωση εγγραφής"
+msgstr "Complete registration"
+
+#: applications/forms.py:11 applications/models.py:57
+#: applications/templates/applications/manage_programs.html:16
+msgid "Προθεσμία υποβολής"
+msgstr "Submission deadline"
+
+#: applications/forms.py:83 applications/models.py:179
+#: applications/templates/applications/_application_summary.html:6
+#: applications/templates/applications/manage_list.html:21
+#: applications/templates/applications/my_applications.html:13
+msgid "Κατάσταση"
+msgstr "Status"
+
+#: applications/forms.py:84
+msgid "Όλες"
+msgstr "All"
+
+#: applications/forms.py:85 applications/models.py:69
+#: applications/models.py:177
+#: applications/templates/applications/_application_summary.html:4
+#: applications/templates/applications/evaluation_list.html:11
+#: applications/templates/applications/manage_list.html:18
+#: applications/templates/applications/my_applications.html:11
+msgid "Πρόγραμμα"
+msgstr "Programme"
+
+#: applications/forms.py:85
+msgid "Όλα"
+msgstr "All"
+
+#: applications/models.py:15
+msgid "Το αρχείο δεν μπορεί να ξεπερνά τα 10 MB."
+msgstr "The file cannot exceed 10 MB."
+
+#: applications/models.py:26
+msgid "Το αρχείο δεν είναι έγκυρο PDF."
+msgstr "The file is not a valid PDF."
+
+#: applications/models.py:32
+msgid "Δώστε ένα έγκυρο έτος."
+msgstr "Enter a valid year."
+
+#: applications/models.py:54
+msgid "Τίτλος έργου ή προγράμματος"
+msgstr "Project or programme title"
+
+#: applications/models.py:55
+#: applications/templates/applications/manage_programs.html:14
+msgid "Κωδικός έργου"
+msgstr "Project code"
+
+#: applications/models.py:56
+msgid "Περιγραφή"
+msgstr "Description"
+
+#: applications/models.py:59
+msgid "Υπόδειγμα εγγράφου αίτησης"
+msgstr "Application document template"
+
+#: applications/models.py:61
+msgid ""
+"Το έγγραφο που θα κατεβάσουν, θα συμπληρώσουν και θα ανεβάσουν οι υποψήφιοι."
+msgstr "The document candidates will download, fill in and upload."
+
+#: applications/models.py:62
+#: applications/templates/applications/manage_programs.html:17
+msgid "Δημοσιευμένο"
+msgstr "Published"
+
+#: applications/models.py:93
+msgid "Τίτλος σπουδών"
+msgstr "Degree title"
+
+#: applications/models.py:94
+msgid "Ίδρυμα"
+msgstr "Institution"
+
+#: applications/models.py:95
+msgid "Έτος απόκτησης"
+msgstr "Year awarded"
+
+#: applications/models.py:96
+msgid "Πιστοποιητικό (PDF)"
+msgstr "Certificate (PDF)"
+
+#: applications/models.py:99
+msgid "Πιστοποιητικό σπουδών"
+msgstr "Study certificate"
+
+#: applications/models.py:100 applications/models.py:181
+#: applications/views.py:42
+msgid "Πιστοποιητικά σπουδών"
+msgstr "Study certificates"
+
+#: applications/models.py:107
+msgid "Τίτλος σεμιναρίου"
+msgstr "Seminar title"
+
+#: applications/models.py:108
+msgid "Φορέας"
+msgstr "Organizer"
+
+#: applications/models.py:109 applications/models.py:124
+msgid "Έτος"
+msgstr "Year"
+
+#: applications/models.py:110
+msgid "Βεβαίωση (PDF)"
+msgstr "Attestation (PDF)"
+
+#: applications/models.py:113
+msgid "Πιστοποίηση από σεμινάριο"
+msgstr "Seminar certification"
+
+#: applications/models.py:114 applications/models.py:182
+#: applications/views.py:43
+msgid "Πιστοποιήσεις από σεμινάρια"
+msgstr "Seminar certifications"
+
+#: applications/models.py:121
+msgid "Τίτλος δημοσίευσης"
+msgstr "Publication title"
+
+#: applications/models.py:122
+msgid "Συγγραφείς"
+msgstr "Authors"
+
+#: applications/models.py:123
+msgid "Περιοδικό ή συνέδριο"
+msgstr "Journal or conference"
+
+#: applications/models.py:125
+msgid "Σύνδεσμος ή DOI"
+msgstr "Link or DOI"
+
+#: applications/models.py:126
+msgid "Δημοσίευση (PDF)"
+msgstr "Publication (PDF)"
+
+#: applications/models.py:129
+msgid "Επιστημονική δημοσίευση"
+msgstr "Scientific publication"
+
+#: applications/models.py:130 applications/models.py:183
+#: applications/views.py:44
+msgid "Επιστημονικές δημοσιεύσεις"
+msgstr "Scientific publications"
+
+#: applications/models.py:146
+msgid "Γλώσσα"
+msgstr "Language"
+
+#: applications/models.py:147
+msgid "Επίπεδο"
+msgstr "Level"
+
+#: applications/models.py:148
+msgid "Τίτλος πτυχίου"
+msgstr "Certificate title"
+
+#: applications/models.py:149
+msgid "Πτυχίο (PDF)"
+msgstr "Certificate (PDF)"
+
+#: applications/models.py:152
+msgid "Πτυχίο ξένης γλώσσας"
+msgstr "Foreign language certificate"
+
+#: applications/models.py:153 applications/models.py:184
+#: applications/views.py:45
+msgid "Πτυχία ξένων γλωσσών"
+msgstr "Foreign language certificates"
+
+#: applications/models.py:172
+msgid "Υποβλήθηκε"
+msgstr "Submitted"
+
+#: applications/models.py:173
+msgid "Σε αξιολόγηση"
+msgstr "Under evaluation"
+
+#: applications/models.py:174
+msgid "Εγκρίθηκε"
+msgstr "Approved"
+
+#: applications/models.py:175
+msgid "Απορρίφθηκε"
+msgstr "Rejected"
+
+#: applications/models.py:180
+msgid "Έγγραφο αίτησης (PDF)"
+msgstr "Application document (PDF)"
+
+#: applications/models.py:185
+#: applications/templates/applications/_application_summary.html:22
+msgid "Επιπλέον σχόλια"
+msgstr "Additional comments"
+
+#: applications/models.py:186
+#: applications/templates/applications/_application_summary.html:8
+#: applications/templates/applications/manage_list.html:20
+#: applications/templates/applications/my_applications.html:12
+msgid "Ημερομηνία υποβολής"
+msgstr "Submission date"
+
+#: applications/models.py:193
+#: applications/templates/applications/manage_detail.html:5
+msgid "Αίτηση"
+msgstr "Application"
+
+#: applications/models.py:194
+#: applications/templates/applications/manage_programs.html:18
+msgid "Αιτήσεις"
+msgstr "Applications"
+
+#: applications/models.py:218
+msgid "Βαθμολογία (0-100)"
+msgstr "Score (0-100)"
+
+#: applications/models.py:219
+msgid "Σχόλια"
+msgstr "Comments"
+
+#: applications/models.py:226
+#: applications/templates/applications/manage_detail.html:9
+msgid "Αξιολογήσεις"
+msgstr "Evaluations"
+
+#: applications/templates/applications/_application_summary.html:10
+#: applications/templates/applications/evaluation_list.html:12
+#: applications/templates/applications/manage_list.html:19
+msgid "Υποψήφιος"
+msgstr "Candidate"
+
+#: applications/templates/applications/_application_summary.html:20
+msgid "Έγγραφο αίτησης"
+msgstr "Application document"
+
+#: applications/templates/applications/_application_summary.html:21
+#: applications/templates/applications/_application_summary.html:33
+#: applications/templates/applications/portfolio.html:18
+msgid "Προβολή PDF"
+msgstr "View PDF"
+
+#: applications/templates/applications/_pagination.html:6
+msgid "Προηγούμενη"
+msgstr "Previous"
+
+#: applications/templates/applications/_pagination.html:10
+msgid "Επόμενη"
+msgstr "Next"
+
+#: applications/templates/applications/application_detail.html:4
+msgid "Η αίτησή μου"
+msgstr "My application"
+
+#: applications/templates/applications/application_detail.html:7
+msgid "Επιστροφή στις αιτήσεις μου"
+msgstr "Back to my applications"
+
+#: applications/templates/applications/apply.html:7
+msgid "Αίτηση στο πρόγραμμα"
+msgstr "Application to the programme"
+
+#: applications/templates/applications/apply.html:10
+#: applications/templates/applications/program_detail.html:13
+msgid "Λήψη υποδείγματος εγγράφου αίτησης"
+msgstr "Download the application document template"
+
+#: applications/templates/applications/apply.html:13
+msgid "Προσωπικά στοιχεία"
+msgstr "Personal details"
+
+#: applications/templates/applications/apply.html:17
+msgid "Αλλαγή στοιχείων"
+msgstr "Change details"
+
+#: applications/templates/applications/apply.html:21
+msgid "Λείπει κάτι από τα προσόντα σας;"
+msgstr "Is a qualification missing?"
+
+#: applications/templates/applications/apply.html:22
+msgid "Προσθέστε το εδώ"
+msgstr "Add it here"
+
+#: applications/templates/applications/apply.html:23
+msgid "και επιστρέψτε σε αυτή τη σελίδα."
+msgstr "and return to this page."
+
+#: applications/templates/applications/apply.html:29
+#: applications/templates/applications/program_detail.html:24
+msgid "Υποβολή αίτησης"
+msgstr "Submit application"
+
+#: applications/templates/applications/evaluation_detail.html:5
+msgid "Αξιολόγηση αίτησης"
+msgstr "Evaluate application"
+
+#: applications/templates/applications/evaluation_list.html:4
+msgid "Αιτήσεις προς αξιολόγηση"
+msgstr "Applications to evaluate"
+
+#: applications/templates/applications/evaluation_list.html:13
+msgid "Η βαθμολογία μου"
+msgstr "My score"
+
+#: applications/templates/applications/evaluation_list.html:21
+msgid "Εκκρεμεί"
+msgstr "Pending"
+
+#: applications/templates/applications/evaluation_list.html:29
+msgid "Δεν υπάρχουν αιτήσεις προς αξιολόγηση."
+msgstr "There are no applications to evaluate."
+
+#: applications/templates/applications/manage_delete.html:4
+#: applications/templates/applications/manage_detail.html:27
+msgid "Διαγραφή αίτησης"
+msgstr "Delete application"
+
+#: applications/templates/applications/manage_delete.html:6
+#, python-format
+msgid ""
+"Η αίτηση του %(candidate)s στο πρόγραμμα %(program)s θα διαγραφεί οριστικά, "
+"μαζί με το έγγραφο αίτησης και τις αξιολογήσεις της."
+msgstr "The application of %(candidate)s to programme %(program)s will be permanently deleted, along with its application document and evaluations."
+
+#: applications/templates/applications/manage_delete.html:10
+msgid "Οριστική διαγραφή"
+msgstr "Delete permanently"
+
+#: applications/templates/applications/manage_detail.html:18
+msgid "Δεν υπάρχουν αξιολογήσεις ακόμα."
+msgstr "There are no evaluations yet."
+
+#: applications/templates/applications/manage_detail.html:26
+msgid "Αλλαγή κατάστασης"
+msgstr "Change status"
+
+#: applications/templates/applications/manage_detail.html:32
+msgid "Επιστροφή στη λίστα"
+msgstr "Back to the list"
+
+#: applications/templates/applications/manage_list.html:10
+msgid "Φίλτρο"
+msgstr "Filter"
+
+#: applications/templates/applications/manage_list.html:22
+msgid "Μέση βαθμολογία"
+msgstr "Average score"
+
+#: applications/templates/applications/manage_list.html:40
+msgid "Δεν βρέθηκαν αιτήσεις."
+msgstr "No applications found."
+
+#: applications/templates/applications/manage_programs.html:6
+#: applications/views.py:306
+msgid "Νέο πρόγραμμα"
+msgstr "New programme"
+
+#: applications/templates/applications/manage_programs.html:15
+msgid "Τίτλος"
+msgstr "Title"
+
+#: applications/templates/applications/manage_programs.html:36
+msgid "Δεν υπάρχουν προγράμματα."
+msgstr "There are no programmes."
+
+#: applications/templates/applications/my_applications.html:30
+msgid "Δεν έχετε υποβάλει καμία αίτηση."
+msgstr "You have not submitted any applications."
+
+#: applications/templates/applications/my_applications.html:31
+msgid "Δείτε τα ανοιχτά προγράμματα"
+msgstr "See the open programmes"
+
+#: applications/templates/applications/portfolio.html:5
+msgid ""
+"Καταχωρήστε τα μία φορά και επιλέξτε ποια θα επισυνάψετε σε κάθε αίτηση."
+msgstr "Enter them once and choose which to attach to each application."
+
+#: applications/templates/applications/portfolio.html:11
+msgid "Προσθήκη"
+msgstr "Add"
+
+#: applications/templates/applications/portfolio.html:22
+msgid "Διαγραφή"
+msgstr "Delete"
+
+#: applications/templates/applications/portfolio.html:26
+msgid "Καμία καταχώριση"
+msgstr "No entries"
+
+#: applications/templates/applications/program_detail.html:7
+#: applications/templates/applications/programs.html:12
+msgid "Προθεσμία υποβολής:"
+msgstr "Submission deadline:"
+
+#: applications/templates/applications/program_detail.html:10
+msgid "Συνδεθείτε για να υποβάλετε αίτηση"
+msgstr "Log in to apply"
+
+#: applications/templates/applications/program_detail.html:18
+msgid "Έχετε ήδη υποβάλει αίτηση σε αυτό το πρόγραμμα."
+msgstr "You have already applied to this programme."
+
+#: applications/templates/applications/program_detail.html:19
+msgid "Δείτε την αίτησή σας"
+msgstr "See your application"
+
+#: applications/templates/applications/program_detail.html:22
+msgid "Η προθεσμία υποβολής έχει λήξει."
+msgstr "The submission deadline has passed."
+
+#: applications/templates/applications/program_detail.html:27
+msgid "Πριν υποβάλετε αίτηση χρειάζεται:"
+msgstr "Before applying you need to:"
+
+#: applications/templates/applications/program_detail.html:30
+msgid "να συμπληρώσετε τα προσωπικά σας στοιχεία"
+msgstr "complete your personal details"
+
+#: applications/templates/applications/program_detail.html:33
+msgid "να καταχωρήσετε τουλάχιστον ένα πιστοποιητικό σπουδών"
+msgstr "add at least one study certificate"
+
+#: applications/templates/applications/programs.html:16
+msgid "Δεν υπάρχουν ανοιχτά προγράμματα αυτή τη στιγμή."
+msgstr "There are no open programmes at the moment."
+
+#: applications/views.py:110
+msgid "Δεν πληρούνται οι προϋποθέσεις υποβολής αίτησης."
+msgstr "The requirements for applying are not met."
+
+#: applications/views.py:126
+msgid "Η αίτησή σας υποβλήθηκε."
+msgstr "Your application has been submitted."
+
+#: applications/views.py:156
+msgid "Η καταχώριση αποθηκεύτηκε."
+msgstr "The entry has been saved."
+
+#: applications/views.py:170
+msgid "Η καταχώριση έχει επισυναφθεί σε αίτηση και δεν μπορεί να διαγραφεί."
+msgstr "The entry is attached to an application and cannot be deleted."
+
+#: applications/views.py:173
+msgid "Η καταχώριση διαγράφηκε."
+msgstr "The entry has been deleted."
+
+#: applications/views.py:230
+msgid "Η αξιολόγησή σας αποθηκεύτηκε."
+msgstr "Your evaluation has been saved."
+
+#: applications/views.py:263
+msgid "Η κατάσταση δεν άλλαξε."
+msgstr "The status did not change."
+
+#: applications/views.py:268
+msgid "Η κατάσταση άλλαξε και ο υποψήφιος ενημερώθηκε."
+msgstr "The status changed and the candidate has been notified."
+
+#: applications/views.py:270
+msgid "Η κατάσταση άλλαξε, αλλά το e-mail προς τον υποψήφιο απέτυχε."
+msgstr "The status changed, but the e-mail to the candidate failed."
+
+#: applications/views.py:284
+msgid "Η αίτηση διαγράφηκε."
+msgstr "The application has been deleted."
+
+#: applications/views.py:301
+msgid "Το πρόγραμμα αποθηκεύτηκε."
+msgstr "The programme has been saved."
+
+#: applications/views.py:306
+msgid "Επεξεργασία προγράμματος"
+msgstr "Edit programme"
+
+#: huaskel/settings.py:141
 msgid "English"
 msgstr ""
 
-#: huaskel/huaskel/settings.py:136
+#: huaskel/settings.py:142
 msgid "Greek"
 msgstr ""
+
+#~ msgid "Όνομα χρήστη:"
+#~ msgstr "Given name:"
+
+#~ msgid "Επώνυμο χρήστη: "
+#~ msgstr "Sirname: "

@@ -5,6 +5,9 @@
 <div class="alert alert-warning">
    <div class="email-message">
    {% trans 'Η σελίδα δεν βρέθηκε.' %} <br>
+   {% if user.is_authenticated %}
+   {% blocktrans with email=user.email %}Αν ήρθατε από σύνδεσμο σε e-mail, ελέγξτε ότι έχετε συνδεθεί με τον σωστό λογαριασμό. Τώρα είστε συνδεδεμένοι ως {{ email }}.{% endblocktrans %} <br>
+   {% endif %}
    <a href = "{% url 'index' %}"> {% trans 'Επιστροφή στην αρχική σελίδα' %} </a>
    </div>
 </div>

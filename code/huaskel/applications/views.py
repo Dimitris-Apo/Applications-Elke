@@ -13,7 +13,7 @@ from .decorators import elke_required, evaluator_required
 from .forms import (PORTFOLIO_FORMS, applicationFilterForm, applicationForm, evaluationForm,
                     programForm, statusForm)
 from .models import Application, Evaluation, Program
-from .notifications import notify_status
+from .notifications import notify_evaluation, notify_status
 import logging
 import os
 
@@ -87,7 +87,13 @@ def myApplications(request):
 
 @login_required
 def applicationDetail(request, pk):
-    application = get_object_or_404(Application.objects.select_related('program'), pk = pk, candidate = request.user)
+    application = Application.objects.select_related('program').filter(pk = pk, candidate = request.user).first()
+    if application is None:
+        # Links in e-mails lead here, ELKE staff get their own view of the application
+        if request.user.is_elke and Application.objects.filter(pk = pk).exists():
+            return redirect('applications:manage_detail', pk = pk)
+        raise Http404
+
     return render(request, 'applications/application_detail.html', context = {
         'application' : application, 'documents' : attached_documents(application)})
 
@@ -221,6 +227,9 @@ def evaluationDetail(request, pk):
         form.instance.evaluator = request.user
         form.save()
         logger.info('User %s evaluated application %s' %(request.user.username, application.pk))
+        # Later edits of the same evaluation are not news for ELKE
+        if evaluation is None:
+            notify_evaluation(application)
         messages.success(request, _('Η αξιολόγησή σας αποθηκεύτηκε.'))
         return redirect('applications:evaluation_list')
 
@@ -232,7 +241,7 @@ def evaluationDetail(request, pk):
 @elke_required
 def manageList(request):
     applications = Application.objects.select_related('program', 'candidate').annotate(
-        average_score = Avg('evaluations__score'), evaluation_count = Count('evaluations'))
+        average_score = Avg('evaluations__score'), evaluation_count = Count('evaluations')).order_by('-submitted_at')
 
     form = applicationFilterForm(request.GET)
     if form.is_valid():

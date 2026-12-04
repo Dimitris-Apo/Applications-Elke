@@ -1,0 +1,9 @@
+{% autoescape off %}Γειά σας,
+
+Καταχωρήθηκε νέα αξιολόγηση για την αίτηση του υποψηφίου {{ application.candidate.first_name }} {{ application.candidate.last_name }} στο πρόγραμμα "{{ application.program.title }}".
+
+Μπορείτε να δείτε την αίτηση εδώ:
+{{ url }}
+
+Σύστημα αιτήσεων ΕΛΚΕ
+{% endautoescape %}
