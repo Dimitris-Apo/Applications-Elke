@@ -275,7 +275,8 @@ def manageDetail(request, pk):
 
     return render(request, 'applications/manage_detail.html', context = {
         'application' : application, 'documents' : attached_documents(application), 'form' : form,
-        'evaluations' : application.evaluations.select_related('evaluator')})
+        'evaluations' : application.evaluations.select_related('evaluator'),
+        'evaluators' : application.program.evaluators.order_by('last_name', 'first_name', 'email')})
 
 @elke_required
 def manageDelete(request, pk):
@@ -291,7 +292,10 @@ def manageDelete(request, pk):
 
 @elke_required
 def managePrograms(request):
-    all_programs = Program.objects.annotate(application_count = Count('applications')).order_by('-deadline')
+    # Two counts over different relations multiply each other without distinct
+    all_programs = Program.objects.annotate(
+        application_count = Count('applications', distinct = True),
+        evaluator_count = Count('evaluators', distinct = True)).order_by('-deadline')
     return render(request, 'applications/manage_programs.html', context = {'programs' : paginate(request, all_programs)})
 
 @elke_required

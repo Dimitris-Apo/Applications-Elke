@@ -623,6 +623,31 @@ msgstr "The application of %(candidate)s to programme %(program)s will be perman
 msgid "Οριστική διαγραφή"
 msgstr "Delete permanently"
 
+#: applications/models.py:62
+#: applications/templates/applications/manage_programs.html:18
+msgid "Αξιολογητές"
+msgstr "Evaluators"
+
+#: applications/models.py:63
+msgid "Μόνο αυτοί βλέπουν και βαθμολογούν τις αιτήσεις του προγράμματος. Η λίστα περιέχει τα μέλη της ομάδας Evaluators."
+msgstr "Only they see and score the applications of the programme. The list shows the members of the Evaluators group."
+
+#: applications/templates/applications/manage_detail.html:11
+msgid "Αξιολογητές του προγράμματος"
+msgstr "Evaluators of the programme"
+
+#: applications/templates/applications/manage_detail.html:12
+msgid "κανένας"
+msgstr "none"
+
+#: applications/templates/applications/manage_detail.html:13
+msgid "αλλαγή"
+msgstr "change"
+
+#: applications/templates/applications/manage_detail.html:16
+msgid "Το πρόγραμμα δεν έχει αξιολογητές, οπότε κανείς δεν μπορεί να αξιολογήσει αυτή την αίτηση."
+msgstr "The programme has no evaluators, so nobody can evaluate this application."
+
 #: applications/templates/applications/manage_detail.html:18
 msgid "Δεν υπάρχουν αξιολογήσεις ακόμα."
 msgstr "There are no evaluations yet."

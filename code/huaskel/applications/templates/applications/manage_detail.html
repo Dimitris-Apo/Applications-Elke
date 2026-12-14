@@ -7,6 +7,14 @@
 {% include 'applications/_application_summary.html' %}
 <hr>
 <h6> {% trans 'Αξιολογήσεις' %} </h6>
+<p>
+  {% trans 'Αξιολογητές του προγράμματος' %}:
+  {% for evaluator in evaluators %}{{ evaluator.get_full_name|default:evaluator.email }}{% if not forloop.last %}, {% endif %}{% empty %}<span class="text-muted">{% trans 'κανένας' %}</span>{% endfor %}
+  (<a href="{% url 'applications:manage_program_edit' application.program.pk %}">{% trans 'αλλαγή' %}</a>)
+</p>
+{% if not evaluators and application.status == 'under_evaluation' %}
+<div class="alert alert-warning"> {% trans 'Το πρόγραμμα δεν έχει αξιολογητές, οπότε κανείς δεν μπορεί να αξιολογήσει αυτή την αίτηση.' %} </div>
+{% endif %}
 {% for evaluation in evaluations %}
 <div class="card mb-2">
   <div class="card-body">

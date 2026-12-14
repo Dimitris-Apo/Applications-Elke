@@ -59,6 +59,10 @@ class Program(models.Model):
         _('Υπόδειγμα εγγράφου αίτησης'), upload_to = program_template_path, blank = True,
         validators = [FileExtensionValidator(['pdf', 'doc', 'docx']), validate_upload_size],
         help_text = _('Το έγγραφο που θα κατεβάσουν, θα συμπληρώσουν και θα ανεβάσουν οι υποψήφιοι.'))
+    evaluators = models.ManyToManyField(
+        settings.AUTH_USER_MODEL, related_name = 'programs_to_evaluate', blank = True, verbose_name = _('Αξιολογητές'),
+        help_text = _('Μόνο αυτοί βλέπουν και βαθμολογούν τις αιτήσεις του προγράμματος. '
+                      'Η λίστα περιέχει τα μέλη της ομάδας Evaluators.'))
     is_active = models.BooleanField(_('Δημοσιευμένο'), default = True)
     created_at = models.DateTimeField(auto_now_add = True)
 
@@ -160,10 +164,10 @@ class ApplicationQuerySet(models.QuerySet):
 
     def for_evaluator(self, user):
         """
-        Evaluators only reach applications approved for evaluation, and
-        never their own
+        Evaluators only reach applications approved for evaluation in the
+        programmes ELKE assigned them to, and never their own
         """
-        return self.filter(status = Application.Status.UNDER_EVALUATION).exclude(candidate = user)
+        return self.filter(status = Application.Status.UNDER_EVALUATION, program__evaluators = user).exclude(candidate = user)
 
 
 class Application(models.Model):

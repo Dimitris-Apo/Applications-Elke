@@ -1,11 +1,18 @@
+from accounts.models import EVALUATOR_GROUP
 from django import forms
+from django.contrib.auth import get_user_model
 from django.utils.translation import gettext_lazy as _
 from .models import (Application, Evaluation, LanguageCertificate, Program, Publication,
                      SeminarCertificate, StudyCertificate)
 
+def evaluator_label(user):
+    name = user.get_full_name()
+    return '%s (%s)' % (name, user.email) if name else user.email
+
 class programForm(forms.ModelForm):
     """
-    Form for creating and editing a programme
+    Form for creating and editing a programme, ELKE also picks here who
+    evaluates its applications
     """
     deadline = forms.DateTimeField(
         label = _('Προθεσμία υποβολής'), input_formats = ['%Y-%m-%dT%H:%M'],
@@ -13,8 +20,18 @@ class programForm(forms.ModelForm):
 
     class Meta:
         model = Program
-        fields = ['title', 'code', 'description', 'deadline', 'application_template', 'is_active']
-        widgets = {'description': forms.Textarea(attrs = {'rows': 5})}
+        fields = ['title', 'code', 'description', 'deadline', 'application_template', 'evaluators', 'is_active']
+        widgets = {
+            'description': forms.Textarea(attrs = {'rows': 5}),
+            'evaluators': forms.CheckboxSelectMultiple,
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        evaluators = self.fields['evaluators']
+        evaluators.queryset = get_user_model().objects.filter(
+            groups__name = EVALUATOR_GROUP, is_active = True).order_by('last_name', 'first_name', 'email')
+        evaluators.label_from_instance = evaluator_label
 
 class studyCertificateForm(forms.ModelForm):
     class Meta:

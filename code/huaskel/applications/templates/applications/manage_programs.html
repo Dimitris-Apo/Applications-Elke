@@ -15,6 +15,7 @@
         <th>{% trans 'Τίτλος' %}</th>
         <th>{% trans 'Προθεσμία υποβολής' %}</th>
         <th>{% trans 'Δημοσιευμένο' %}</th>
+        <th>{% trans 'Αξιολογητές' %}</th>
         <th>{% trans 'Αιτήσεις' %}</th>
       </tr>
     </thead>
@@ -25,6 +26,7 @@
         <td>{{ program.title }}</td>
         <td>{{ program.deadline|date:'d/m/Y H:i' }}</td>
         <td>{{ program.is_active|yesno }}</td>
+        <td>{% if program.evaluator_count %}{{ program.evaluator_count }}{% else %}<span class="text-danger">0</span>{% endif %}</td>
         <td><a href="{% url 'applications:manage_list' %}?program={{ program.pk }}">{{ program.application_count }}</a></td>
       </tr>
       {% endfor %}

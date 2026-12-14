@@ -129,10 +129,10 @@ The `applications` app is the submission system for the research programmes of E
 
 Authorization uses two Django groups, created by a migration:
 
-- `ELKE`: changes the status of applications, deletes them, manages programmes. Superusers have this role as well.
-- `Evaluators`: scores the applications that are in the `Σε αξιολόγηση` status, and only those.
+- `ELKE`: changes the status of applications, deletes them, manages programmes and picks the evaluators of each programme. Superusers have this role as well.
+- `Evaluators`: scores the applications that are in the `Σε αξιολόγηση` status, and only those of the programmes ELKE assigned them to.
 
-Everyone else is a candidate and only sees his or her own applications. To give someone a role, add the user to the group at the Django admin site. University users appear there after their first login.
+Everyone else is a candidate and only sees his or her own applications. To give someone a role, add the user to the group at the Django admin site. University users appear there after their first login. A new evaluator sees nothing until ELKE ticks his or her name in the form of a programme (`Διαχείριση προγραμμάτων` → programme code → `Αξιολογητές`).
 
 #### Candidates
 
