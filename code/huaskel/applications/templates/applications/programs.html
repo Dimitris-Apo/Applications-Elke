@@ -1,18 +1,24 @@
 {% extends 'accounts/afterbase.html' %}
 {% load i18n %}
 {% block middle %}
-<h4> {% trans 'Ανοιχτά προγράμματα' %} </h4>
-<br>
+<div class="page-head">
+  <h1>{% trans 'Ανοιχτά προγράμματα' %}</h1>
+</div>
 {% for program in programs %}
 <div class="card mb-3">
   <div class="card-body">
-    <h5 class="card-title"><a href="{% url 'applications:program_detail' program.pk %}">{{ program.title }}</a></h5>
-    <h6 class="card-subtitle text-muted mb-2">{{ program.code }}</h6>
+    <h2 class="h5 card-title"><a href="{% url 'applications:program_detail' program.pk %}">{{ program.title }}</a></h2>
+    <h3 class="h6 card-subtitle text-muted mb-2">{{ program.code }}</h3>
     <p class="card-text">{{ program.description|truncatewords:40 }}</p>
-    <p class="card-text"><small>{% trans 'Προθεσμία υποβολής:' %} {{ program.deadline|date:'d/m/Y H:i' }}</small></p>
+    <p class="card-text"><small><i class="bi bi-calendar-event mr-1" aria-hidden="true"></i>{% trans 'Προθεσμία υποβολής:' %} {{ program.deadline|date:'d/m/Y H:i' }}</small></p>
   </div>
 </div>
 {% empty %}
-<p class="text-muted"> {% trans 'Δεν υπάρχουν ανοιχτά προγράμματα αυτή τη στιγμή.' %} </p>
+<div class="card">
+  <div class="empty-state">
+    <i class="bi bi-calendar-x" aria-hidden="true"></i>
+    <p class="mb-0">{% trans 'Δεν υπάρχουν ανοιχτά προγράμματα αυτή τη στιγμή.' %}</p>
+  </div>
+</div>
 {% endfor %}
 {% endblock %}

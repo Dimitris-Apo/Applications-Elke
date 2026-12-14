@@ -1,12 +1,11 @@
 {% extends 'accounts/afterbase.html' %}
 {% load i18n %}
 {% block middle %}
-
-<div class="alert alert-success">
-   <div class="email-message">
-   {% trans 'Βγήκατε από το σύστημα. Καλή σας συνέχεια!' %} <br>
-   <a href = "{% url 'login' %}"> {% trans 'Συνδεθείτε ξανά' %} </a>
-   </div>
+<div class="card notice-card">
+  <div class="card-body p-5">
+    <i class="bi bi-door-open text-success" aria-hidden="true"></i>
+    <p class="lead mt-3">{% trans 'Βγήκατε από το σύστημα. Καλή σας συνέχεια!' %}</p>
+    <a class="btn btn-primary" href="{% url 'login' %}">{% trans 'Συνδεθείτε ξανά' %}</a>
+  </div>
 </div>
-
 {% endblock %}

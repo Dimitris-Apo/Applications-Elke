@@ -2,33 +2,55 @@
 {% load i18n %}
 {% load crispy_forms_tags %}
 {% block middle %}
-<div class="row justify-content-center">
-  <div class="col-lg-8">
-    <h4> {% trans 'Αίτηση στο πρόγραμμα' %} </h4>
-    <p> <strong>{{ program.title }}</strong> ({{ program.code }}) </p>
-    {% if program.application_template %}
-    <p><a href="{% url 'applications:program_template' program.pk %}"> {% trans 'Λήψη υποδείγματος εγγράφου αίτησης' %} </a></p>
-    {% endif %}
+<div class="page-head">
+  <div>
+    <h1>{% trans 'Αίτηση στο πρόγραμμα' %}</h1>
+    <p class="page-subtitle">{{ program.title }} ({{ program.code }})</p>
+  </div>
+</div>
 
-    <h6> {% trans 'Προσωπικά στοιχεία' %} </h6>
-    <p>
-      {{ user.first_name }} {{ user.last_name }}, {{ user.email }}<br>
-      {{ user.date_of_birth|date:'d/m/Y' }}, {{ user.phone }}, {{ user.address }}<br>
-      <a href="{% url 'profile' %}"> {% trans 'Αλλαγή στοιχείων' %} </a>
-    </p>
+<div class="row">
+  <div class="col-lg-8 mb-4">
+    <div class="card">
+      <div class="card-body p-4">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          {{ form|crispy }}
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">{% trans 'Υποβολή αίτησης' %}</button>
+            <a class="btn btn-link" href="{% url 'applications:program_detail' program.pk %}">{% trans 'Ακύρωση' %}</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 
-    <p class="text-muted">
-      {% trans 'Λείπει κάτι από τα προσόντα σας;' %}
-      <a href="{% url 'applications:portfolio' %}"> {% trans 'Προσθέστε το εδώ' %} </a>
-      {% trans 'και επιστρέψτε σε αυτή τη σελίδα.' %}
-    </p>
-
-    <form method="post" enctype="multipart/form-data">
-      {% csrf_token %}
-      {{ form|crispy }}
-      <button type="submit" class="btn btn-primary"> {% trans 'Υποβολή αίτησης' %} </button>
-      <a class="btn btn-link" href="{% url 'applications:program_detail' program.pk %}"> {% trans 'Ακύρωση' %} </a>
-    </form>
+  <div class="col-lg-4 mb-4">
+    <div class="card mb-4">
+      <div class="card-header"><i class="bi bi-person" aria-hidden="true"></i>{% trans 'Προσωπικά στοιχεία' %}</div>
+      <div class="card-body">
+        <p class="mb-2">
+          <strong>{{ user.first_name }} {{ user.last_name }}</strong><br>
+          {{ user.email }}<br>
+          {{ user.date_of_birth|date:'d/m/Y' }}<br>
+          {{ user.phone }}<br>
+          {{ user.address }}
+        </p>
+        <a href="{% url 'profile' %}">{% trans 'Αλλαγή στοιχείων' %}</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        {% if program.application_template %}
+        <p><a href="{% url 'applications:program_template' program.pk %}"><i class="bi bi-download mr-1" aria-hidden="true"></i>{% trans 'Λήψη υποδείγματος εγγράφου αίτησης' %}</a></p>
+        {% endif %}
+        <p class="text-muted mb-0">
+          {% trans 'Λείπει κάτι από τα προσόντα σας;' %}
+          <a href="{% url 'applications:portfolio' %}">{% trans 'Προσθέστε το εδώ' %}</a>
+          {% trans 'και επιστρέψτε σε αυτή τη σελίδα.' %}
+        </p>
+      </div>
+    </div>
   </div>
 </div>
 {% endblock %}

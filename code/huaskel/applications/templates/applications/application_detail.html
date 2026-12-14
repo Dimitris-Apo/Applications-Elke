@@ -1,8 +1,18 @@
 {% extends 'accounts/afterbase.html' %}
 {% load i18n %}
 {% block middle %}
-<h4> {% trans 'Η αίτησή μου' %} </h4>
-<br>
-{% include 'applications/_application_summary.html' %}
-<a href="{% url 'applications:my_applications' %}"> {% trans 'Επιστροφή στις αιτήσεις μου' %} </a>
+<div class="page-head">
+  <div>
+    <h1>{% trans 'Η αίτησή μου' %}</h1>
+    <p class="page-subtitle">{{ application.program.title }}</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline-secondary" href="{% url 'applications:my_applications' %}"><i class="bi bi-arrow-left mr-1" aria-hidden="true"></i>{% trans 'Επιστροφή στις αιτήσεις μου' %}</a>
+  </div>
+</div>
+<div class="row">
+  <div class="col-lg-8">
+    {% include 'applications/_application_summary.html' %}
+  </div>
+</div>
 {% endblock %}

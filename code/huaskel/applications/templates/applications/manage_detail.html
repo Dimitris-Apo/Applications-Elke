@@ -2,40 +2,69 @@
 {% load i18n %}
 {% load crispy_forms_tags %}
 {% block middle %}
-<h4> {% trans 'Αίτηση' %} </h4>
-<br>
-{% include 'applications/_application_summary.html' %}
-<hr>
-<h6> {% trans 'Αξιολογήσεις' %} </h6>
-<p>
-  {% trans 'Αξιολογητές του προγράμματος' %}:
-  {% for evaluator in evaluators %}{{ evaluator.get_full_name|default:evaluator.email }}{% if not forloop.last %}, {% endif %}{% empty %}<span class="text-muted">{% trans 'κανένας' %}</span>{% endfor %}
-  (<a href="{% url 'applications:manage_program_edit' application.program.pk %}">{% trans 'αλλαγή' %}</a>)
-</p>
-{% if not evaluators and application.status == 'under_evaluation' %}
-<div class="alert alert-warning"> {% trans 'Το πρόγραμμα δεν έχει αξιολογητές, οπότε κανείς δεν μπορεί να αξιολογήσει αυτή την αίτηση.' %} </div>
-{% endif %}
-{% for evaluation in evaluations %}
-<div class="card mb-2">
-  <div class="card-body">
-    <strong>{{ evaluation.score }}/100</strong> - {{ evaluation.evaluator.first_name }} {{ evaluation.evaluator.last_name }}
-    <p class="mb-0">{{ evaluation.comments|linebreaksbr }}</p>
+<div class="page-head">
+  <div>
+    <h1>{% trans 'Αίτηση' %}</h1>
+    <p class="page-subtitle">{{ application.candidate.first_name }} {{ application.candidate.last_name }} &middot; {{ application.program.code }}</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline-secondary" href="{% url 'applications:manage_list' %}"><i class="bi bi-arrow-left mr-1" aria-hidden="true"></i>{% trans 'Επιστροφή στη λίστα' %}</a>
   </div>
 </div>
-{% empty %}
-<p class="text-muted"> {% trans 'Δεν υπάρχουν αξιολογήσεις ακόμα.' %} </p>
-{% endfor %}
-<hr>
+
 <div class="row">
-  <div class="col-lg-6">
-    <form method="post">
-      {% csrf_token %}
-      {{ form|crispy }}
-      <button type="submit" class="btn btn-primary"> {% trans 'Αλλαγή κατάστασης' %} </button>
-      <a class="btn btn-outline-danger" href="{% url 'applications:manage_delete' application.pk %}"> {% trans 'Διαγραφή αίτησης' %} </a>
-    </form>
+  <div class="col-lg-8">
+    {% include 'applications/_application_summary.html' %}
+
+    <div class="card mb-4">
+      <div class="card-header"><i class="bi bi-star" aria-hidden="true"></i>{% trans 'Αξιολογήσεις' %}</div>
+      <ul class="list-group list-group-flush">
+        {% for evaluation in evaluations %}
+        <li class="list-group-item">
+          <div class="d-flex justify-content-between">
+            <strong>{{ evaluation.evaluator.first_name }} {{ evaluation.evaluator.last_name }}</strong>
+            <span class="badge badge-primary">{{ evaluation.score }}/100</span>
+          </div>
+          <p class="mb-0 mt-1">{{ evaluation.comments|linebreaksbr }}</p>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">{% trans 'Δεν υπάρχουν αξιολογήσεις ακόμα.' %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card mb-4">
+      <div class="card-header"><i class="bi bi-flag" aria-hidden="true"></i>{% trans 'Κατάσταση' %}</div>
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+          {{ form|crispy }}
+          <button type="submit" class="btn btn-primary btn-block">{% trans 'Αλλαγή κατάστασης' %}</button>
+        </form>
+        <a class="btn btn-outline-danger btn-block mt-2" href="{% url 'applications:manage_delete' application.pk %}"><i class="bi bi-trash mr-1" aria-hidden="true"></i>{% trans 'Διαγραφή αίτησης' %}</a>
+      </div>
+    </div>
+
+    <div class="card mb-4">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-people" aria-hidden="true"></i>{% trans 'Αξιολογητές του προγράμματος' %}</span>
+        <a class="small" href="{% url 'applications:manage_program_edit' application.program.pk %}">{% trans 'αλλαγή' %}</a>
+      </div>
+      <ul class="list-group list-group-flush">
+        {% for evaluator in evaluators %}
+        <li class="list-group-item">{{ evaluator.get_full_name|default:evaluator.email }}</li>
+        {% empty %}
+        <li class="list-group-item text-muted">{% trans 'κανένας' %}</li>
+        {% endfor %}
+      </ul>
+      {% if not evaluators and application.status == 'under_evaluation' %}
+      <div class="card-body pt-0">
+        <div class="alert alert-warning mb-0">{% trans 'Το πρόγραμμα δεν έχει αξιολογητές, οπότε κανείς δεν μπορεί να αξιολογήσει αυτή την αίτηση.' %}</div>
+      </div>
+      {% endif %}
+    </div>
   </div>
 </div>
-<br>
-<a href="{% url 'applications:manage_list' %}"> {% trans 'Επιστροφή στη λίστα' %} </a>
 {% endblock %}

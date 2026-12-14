@@ -1,31 +1,40 @@
 {% extends 'accounts/afterbase.html' %}
 {% load i18n %}
 {% block middle %}
-<h4> {% trans 'Τα προσόντα μου' %} </h4>
-<p class="text-muted"> {% trans 'Καταχωρήστε τα μία φορά και επιλέξτε ποια θα επισυνάψετε σε κάθε αίτηση.' %} </p>
-
-{% for section in sections %}
-<div class="card mb-3">
-  <div class="card-header d-flex justify-content-between align-items-center">
-    <strong>{{ section.label }}</strong>
-    <a class="btn btn-sm btn-primary" href="{% url 'applications:portfolio_add' section.kind %}"> {% trans 'Προσθήκη' %} </a>
+<div class="page-head">
+  <div>
+    <h1>{% trans 'Τα προσόντα μου' %}</h1>
+    <p class="page-subtitle">{% trans 'Καταχωρήστε τα μία φορά και επιλέξτε ποια θα επισυνάψετε σε κάθε αίτηση.' %}</p>
   </div>
-  <ul class="list-group list-group-flush">
-    {% for item in section.items %}
-    <li class="list-group-item d-flex justify-content-between align-items-center">
-      <span>
-        {{ item }}
-        {% if item.document %}<a href="{% url 'applications:document_file' section.kind item.pk %}" target="_blank">{% trans 'Προβολή PDF' %}</a>{% endif %}
-      </span>
-      <form method="post" action="{% url 'applications:portfolio_delete' section.kind item.pk %}">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-sm btn-outline-danger"> {% trans 'Διαγραφή' %} </button>
-      </form>
-    </li>
-    {% empty %}
-    <li class="list-group-item text-muted"> {% trans 'Καμία καταχώριση' %} </li>
-    {% endfor %}
-  </ul>
 </div>
-{% endfor %}
+
+{% trans 'Να διαγραφεί η καταχώριση;' as confirm_delete %}
+<div class="row">
+  {% for section in sections %}
+  <div class="col-lg-6 mb-4">
+    <div class="card h-100">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>{{ section.label }} <span class="badge badge-light ml-1">{{ section.items|length }}</span></span>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'applications:portfolio_add' section.kind %}"><i class="bi bi-plus-lg mr-1" aria-hidden="true"></i>{% trans 'Προσθήκη' %}</a>
+      </div>
+      <ul class="list-group list-group-flush">
+        {% for item in section.items %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span class="mr-3">
+            {{ item }}
+            {% if item.document %}<br><a class="small" href="{% url 'applications:document_file' section.kind item.pk %}" target="_blank"><i class="bi bi-file-earmark-pdf mr-1" aria-hidden="true"></i>{% trans 'Προβολή PDF' %}</a>{% endif %}
+          </span>
+          <form method="post" action="{% url 'applications:portfolio_delete' section.kind item.pk %}" onsubmit="return confirm('{{ confirm_delete|escapejs }}');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-sm btn-outline-danger" title="{% trans 'Διαγραφή' %}"><i class="bi bi-trash" aria-hidden="true"></i><span class="sr-only">{% trans 'Διαγραφή' %}</span></button>
+          </form>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">{% trans 'Καμία καταχώριση' %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% endfor %}
+</div>
 {% endblock %}

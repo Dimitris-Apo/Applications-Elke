@@ -803,6 +803,107 @@ msgstr ""
 msgid "Greek"
 msgstr ""
 
+#: accounts/templates/accounts/afterbase.html
+msgid "Προσοχή!"
+msgstr "Warning!"
+
+#: accounts/templates/accounts/afterbase.html
+msgid "Κλείσιμο"
+msgstr "Close"
+
+#: accounts/templates/accounts/afterbase.html
+msgid "ΕΛΚΕ Χαροκοπείου Πανεπιστημίου"
+msgstr "Harokopio University ELKE"
+
+#: accounts/templates/accounts/afterbase.html
+msgid "Ελ. Βενιζέλου 70, Καλλιθέα"
+msgstr "70 El. Venizelou, Kallithea"
+
+#: accounts/templates/accounts/afterbase.html
+msgid "Κέντρο Πληροφορικής και Δικτύων"
+msgstr "IT and Network Centre"
+
+#: accounts/templates/accounts/navbarafterlogin.html
+msgid "Μενού"
+msgstr "Menu"
+
+#: accounts/templates/accounts/navbarafterlogin.html
+msgid "Διαχείριση"
+msgstr "Management"
+
+#: accounts/templates/accounts/navbarafterlogin.html
+#: accounts/templates/accounts/profile.html
+msgid "Τα στοιχεία μου"
+msgstr "My details"
+
+#: accounts/templates/accounts/index.html
+msgid "Οι υποψήφιοι εγγράφονται με το e-mail τους. Οι χρήστες @hua.gr συνδέονται με τον ιδρυματικό τους λογαριασμό."
+msgstr "Candidates register with their e-mail. @hua.gr users log in with their university account."
+
+#: accounts/templates/accounts/index.html
+msgid "Καταχωρήστε μία φορά τίτλους σπουδών, σεμινάρια, δημοσιεύσεις και πτυχία ξένων γλωσσών."
+msgstr "Enter your degrees, seminars, publications and foreign language certificates once."
+
+#: accounts/templates/accounts/index.html
+msgid "Διαλέξτε πρόγραμμα, επισυνάψτε τα προσόντα σας και παρακολουθήστε την πορεία της αίτησής σας."
+msgstr "Pick a programme, attach your qualifications and follow the progress of your application."
+
+#: accounts/templates/registration/login.html
+msgid "Οι χρήστες @hua.gr συνδέονται με τον ιδρυματικό τους λογαριασμό."
+msgstr "@hua.gr users log in with their university account."
+
+#: accounts/templates/accounts/profile.html
+msgid "Λογαριασμός"
+msgstr "Account"
+
+#: accounts/templates/accounts/profile.html
+msgid "Όνομα λογαριασμού"
+msgstr "Username"
+
+#: accounts/templates/accounts/profile.html
+msgid "Ρόλοι"
+msgstr "Roles"
+
+#: accounts/templates/accounts/profile.html
+msgid "ΕΛΚΕ"
+msgstr "ELKE"
+
+#: accounts/templates/accounts/profile.html
+msgid "Αξιολογητής"
+msgstr "Evaluator"
+
+#: applications/templates/applications/_application_summary.html
+msgid "Ονοματεπώνυμο"
+msgstr "Full name"
+
+#: applications/templates/applications/_application_summary.html
+msgid "Προσόντα"
+msgstr "Qualifications"
+
+#: applications/templates/applications/_pagination.html
+msgid "Σελίδες"
+msgstr "Pages"
+
+#: applications/templates/applications/evaluation_detail.html
+msgid "Η αξιολόγησή μου"
+msgstr "My evaluation"
+
+#: applications/templates/applications/my_applications.html
+msgid "Νέα αίτηση"
+msgstr "New application"
+
+#: applications/templates/applications/portfolio.html
+msgid "Να διαγραφεί η καταχώριση;"
+msgstr "Delete this entry?"
+
+#: applications/templates/applications/program_detail.html
+msgid "Ανοιχτό"
+msgstr "Open"
+
+#: applications/templates/applications/program_detail.html
+msgid "Έληξε"
+msgstr "Closed"
+
 #~ msgid "Όνομα χρήστη:"
 #~ msgstr "Given name:"
 

@@ -1,15 +1,14 @@
 {% extends 'accounts/afterbase.html' %}
 {% load i18n %}
 {% block middle %}
-
-<div class="alert alert-warning">
-   <div class="email-message">
-   {% trans 'Η σελίδα δεν βρέθηκε.' %} <br>
-   {% if user.is_authenticated %}
-   {% blocktrans with email=user.email %}Αν ήρθατε από σύνδεσμο σε e-mail, ελέγξτε ότι έχετε συνδεθεί με τον σωστό λογαριασμό. Τώρα είστε συνδεδεμένοι ως {{ email }}.{% endblocktrans %} <br>
-   {% endif %}
-   <a href = "{% url 'index' %}"> {% trans 'Επιστροφή στην αρχική σελίδα' %} </a>
-   </div>
+<div class="card notice-card">
+  <div class="card-body p-5">
+    <i class="bi bi-question-circle text-warning" aria-hidden="true"></i>
+    <p class="lead mt-3">{% trans 'Η σελίδα δεν βρέθηκε.' %}</p>
+    {% if user.is_authenticated %}
+    <p class="text-muted">{% blocktrans with email=user.email %}Αν ήρθατε από σύνδεσμο σε e-mail, ελέγξτε ότι έχετε συνδεθεί με τον σωστό λογαριασμό. Τώρα είστε συνδεδεμένοι ως {{ email }}.{% endblocktrans %}</p>
+    {% endif %}
+    <a class="btn btn-primary" href="{% url 'index' %}">{% trans 'Επιστροφή στην αρχική σελίδα' %}</a>
+  </div>
 </div>
-
 {% endblock %}

@@ -1,1 +1,34 @@
-{% extends 'accounts/base.html' %}
+{% extends 'accounts/afterbase.html' %}
+{% load i18n %}
+
+{% block hero %}
+<section class="hero">
+  <div class="container">
+    <h1>{% trans 'Αιτήσεις ΕΛΚΕ' %}</h1>
+    <p class="lead">{% trans 'Υποβολή αιτήσεων στα ερευνητικά προγράμματα του Χαροκοπείου Πανεπιστημίου' %}</p>
+    <a class="btn btn-light btn-lg mr-2 mb-2" href="{% url 'applications:programs' %}">{% trans 'Ανοιχτά προγράμματα' %}</a>
+    <a class="btn btn-outline-light btn-lg mr-2 mb-2" href="{% url 'login' %}">{% trans 'Είσοδος' %}</a>
+    <a class="btn btn-outline-light btn-lg mb-2" href="{% url 'register' %}">{% trans 'Εγγραφή' %}</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block middle %}
+<div class="row text-center py-3">
+  <div class="col-md-4 mb-4">
+    <span class="step-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+    <h2 class="h5">{% trans 'Εγγραφή' %}</h2>
+    <p class="text-muted">{% trans 'Οι υποψήφιοι εγγράφονται με το e-mail τους. Οι χρήστες @hua.gr συνδέονται με τον ιδρυματικό τους λογαριασμό.' %}</p>
+  </div>
+  <div class="col-md-4 mb-4">
+    <span class="step-icon"><i class="bi bi-folder2-open" aria-hidden="true"></i></span>
+    <h2 class="h5">{% trans 'Τα προσόντα μου' %}</h2>
+    <p class="text-muted">{% trans 'Καταχωρήστε μία φορά τίτλους σπουδών, σεμινάρια, δημοσιεύσεις και πτυχία ξένων γλωσσών.' %}</p>
+  </div>
+  <div class="col-md-4 mb-4">
+    <span class="step-icon"><i class="bi bi-send" aria-hidden="true"></i></span>
+    <h2 class="h5">{% trans 'Υποβολή αίτησης' %}</h2>
+    <p class="text-muted">{% trans 'Διαλέξτε πρόγραμμα, επισυνάψτε τα προσόντα σας και παρακολουθήστε την πορεία της αίτησής σας.' %}</p>
+  </div>
+</div>
+{% endblock %}

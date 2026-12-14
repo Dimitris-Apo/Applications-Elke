@@ -1,41 +1,70 @@
 {% load static %}
 {% load i18n %}
+{% load ui %}
+<nav class="navbar navbar-expand-xl navbar-dark app-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'index' %}">
+      <img src="{% static 'accounts/images/hualogo.png' %}" alt="">
+      <span>{% trans 'Αιτήσεις ΕΛΚΕ' %}</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="{% trans 'Μενού' %}">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
-<nav class = "navbar navbar-expand-md flex-wrap">
-  <a class = "navbar-brand" href="{% url 'index' %}"> <img src="{% static 'accounts/images/hualogo.png' %}" width="40px" </img> </a>
-  <ul class="navbar-nav flex-row flex-wrap mr-auto">
-    <li class="nav-item"><a class="nav-link" href="{% url 'applications:programs' %}">{% trans 'Προγράμματα' %}</a></li>
-    {% if user.is_authenticated %}
-    <li class="nav-item"><a class="nav-link" href="{% url 'applications:my_applications' %}">{% trans 'Οι αιτήσεις μου' %}</a></li>
-    <li class="nav-item"><a class="nav-link" href="{% url 'applications:portfolio' %}">{% trans 'Τα προσόντα μου' %}</a></li>
-    {% if user.is_evaluator %}
-    <li class="nav-item"><a class="nav-link" href="{% url 'applications:evaluation_list' %}">{% trans 'Αξιολόγηση' %}</a></li>
-    {% endif %}
-    {% if user.is_elke %}
-    <li class="nav-item"><a class="nav-link" href="{% url 'applications:manage_list' %}">{% trans 'Διαχείριση αιτήσεων' %}</a></li>
-    <li class="nav-item"><a class="nav-link" href="{% url 'applications:manage_programs' %}">{% trans 'Διαχείριση προγραμμάτων' %}</a></li>
-    {% endif %}
-    {% else %}
-    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">{% trans 'Είσοδος' %}</a></li>
-    <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">{% trans 'Εγγραφή' %}</a></li>
-    {% endif %}
-  </ul>
-  {% if user.is_authenticated %}
-  <a class="nav-link" href="{% url 'profile' %}">{{ request.user.username }}</a>
-  <a class="nav-link" href="{% url 'logout' %}">{% trans 'Έξοδος' %}</a>
-  {% endif %}
-  <span class="navbar-text">
-  <form class="navbar-form pull-left" action="{% url 'set_language' %}" method="post">{% csrf_token %}
-  <input class="form-control-sm" name="next" type="hidden" value="{{ redirect_to }}">
-  <input class="form-control-sm" name="language" type="hidden" value="el">
-  <button type="submit" class="navbar-flag btn btn-flag bg-transparent"> <span class="flag-icon flag-icon-gr"> </span> </button>
-  </form>
-  </span>
-  <span class="navbar-text">
-  <form class="navbar-form pull-left" action="{% url 'set_language' %}" method="post">{% csrf_token %}
-  <input class="form-control-sm" name="next" type="hidden" value="{{ redirect_to }}">
-  <input class="form-control-sm" name="language" type="hidden" value="en">
-  <button type="submit" class="navbar-flag btn btn-flag bg-transparent"> <span class="flag-icon flag-icon-gb"> </span> </button>
-  </form>
-  </span>
+    <div class="collapse navbar-collapse" id="main-nav">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item {% active 'programs' 'program_detail' 'apply' %}"><a class="nav-link" href="{% url 'applications:programs' %}">{% trans 'Προγράμματα' %}</a></li>
+        {% if user.is_authenticated %}
+        <li class="nav-item {% active 'my_applications' 'application_detail' %}"><a class="nav-link" href="{% url 'applications:my_applications' %}">{% trans 'Οι αιτήσεις μου' %}</a></li>
+        <li class="nav-item {% active 'portfolio' 'portfolio_add' %}"><a class="nav-link" href="{% url 'applications:portfolio' %}">{% trans 'Τα προσόντα μου' %}</a></li>
+        {% if user.is_evaluator %}
+        <li class="nav-item {% active 'evaluation_list' 'evaluation_detail' %}"><a class="nav-link" href="{% url 'applications:evaluation_list' %}">{% trans 'Αξιολόγηση' %}</a></li>
+        {% endif %}
+        {% if user.is_elke %}
+        <li class="nav-item dropdown {% active 'manage_list' 'manage_detail' 'manage_delete' 'manage_programs' 'manage_program_add' 'manage_program_edit' %}">
+          <a class="nav-link dropdown-toggle" href="#" id="manage-menu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{% trans 'Διαχείριση' %}</a>
+          <div class="dropdown-menu" aria-labelledby="manage-menu">
+            <a class="dropdown-item {% active 'manage_list' 'manage_detail' 'manage_delete' %}" href="{% url 'applications:manage_list' %}"><i class="bi bi-inbox mr-2" aria-hidden="true"></i>{% trans 'Διαχείριση αιτήσεων' %}</a>
+            <a class="dropdown-item {% active 'manage_programs' 'manage_program_add' 'manage_program_edit' %}" href="{% url 'applications:manage_programs' %}"><i class="bi bi-folder2-open mr-2" aria-hidden="true"></i>{% trans 'Διαχείριση προγραμμάτων' %}</a>
+          </div>
+        </li>
+        {% endif %}
+        {% endif %}
+      </ul>
+
+      <ul class="navbar-nav align-items-xl-center">
+        <li class="nav-item language-switch">
+          <form action="{% url 'set_language' %}" method="post">{% csrf_token %}
+            <input name="next" type="hidden" value="{{ redirect_to }}">
+            <input name="language" type="hidden" value="el">
+            <button type="submit" class="btn btn-link" title="Ελληνικά"><span class="flag-icon flag-icon-gr"></span></button>
+          </form>
+          <form action="{% url 'set_language' %}" method="post">{% csrf_token %}
+            <input name="next" type="hidden" value="{{ redirect_to }}">
+            <input name="language" type="hidden" value="en">
+            <button type="submit" class="btn btn-link" title="English"><span class="flag-icon flag-icon-gb"></span></button>
+          </form>
+        </li>
+        {% if user.is_authenticated %}
+        <li class="nav-item dropdown {% active 'profile' %}">
+          <a class="nav-link dropdown-toggle" href="#" id="user-menu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <i class="bi bi-person-circle mr-1" aria-hidden="true"></i><span class="user-name">{{ user.first_name|default:user.email }}</span>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="user-menu">
+            <div class="dropdown-header">
+              {% if user.get_full_name %}<div class="text-dark font-weight-bold">{{ user.get_full_name }}</div>{% endif %}
+              {{ user.email }}
+            </div>
+            <a class="dropdown-item" href="{% url 'profile' %}"><i class="bi bi-person mr-2" aria-hidden="true"></i>{% trans 'Τα στοιχεία μου' %}</a>
+            <div class="dropdown-divider"></div>
+            <a class="dropdown-item" href="{% url 'logout' %}"><i class="bi bi-box-arrow-right mr-2" aria-hidden="true"></i>{% trans 'Έξοδος' %}</a>
+          </div>
+        </li>
+        {% else %}
+        <li class="nav-item {% active 'login' %}"><a class="nav-link" href="{% url 'login' %}">{% trans 'Είσοδος' %}</a></li>
+        <li class="nav-item"><a class="btn btn-light btn-sm ml-xl-2 my-2 my-xl-0" href="{% url 'register' %}">{% trans 'Εγγραφή' %}</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
 </nav>

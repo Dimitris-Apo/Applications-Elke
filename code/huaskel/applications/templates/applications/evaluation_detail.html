@@ -2,18 +2,31 @@
 {% load i18n %}
 {% load crispy_forms_tags %}
 {% block middle %}
-<h4> {% trans 'Αξιολόγηση αίτησης' %} </h4>
-<br>
-{% include 'applications/_application_summary.html' %}
-<hr>
+<div class="page-head">
+  <div>
+    <h1>{% trans 'Αξιολόγηση αίτησης' %}</h1>
+    <p class="page-subtitle">{{ application.candidate.first_name }} {{ application.candidate.last_name }} &middot; {{ application.program.code }}</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline-secondary" href="{% url 'applications:evaluation_list' %}"><i class="bi bi-arrow-left mr-1" aria-hidden="true"></i>{% trans 'Επιστροφή στη λίστα' %}</a>
+  </div>
+</div>
+
 <div class="row">
   <div class="col-lg-8">
-    <form method="post">
-      {% csrf_token %}
-      {{ form|crispy }}
-      <button type="submit" class="btn btn-primary"> {% trans 'Αποθήκευση' %} </button>
-      <a class="btn btn-link" href="{% url 'applications:evaluation_list' %}"> {% trans 'Ακύρωση' %} </a>
-    </form>
+    {% include 'applications/_application_summary.html' %}
+  </div>
+  <div class="col-lg-4">
+    <div class="card mb-4">
+      <div class="card-header"><i class="bi bi-star" aria-hidden="true"></i>{% trans 'Η αξιολόγησή μου' %}</div>
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+          {{ form|crispy }}
+          <button type="submit" class="btn btn-primary btn-block">{% trans 'Αποθήκευση' %}</button>
+        </form>
+      </div>
+    </div>
   </div>
 </div>
 {% endblock %}
