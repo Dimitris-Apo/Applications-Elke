@@ -138,7 +138,7 @@ Everyone else is a candidate and only sees his or her own applications. To give 
 
 - `@hua.gr` users log in through LDAP and complete their phone, address and date of birth at their profile page.
 - External candidates register with a one-time link sent to their e-mail (`/accounts/register/`), which expires after 2 days. They log in against the Django user table and can reset their password from the login page.
-- Study certificates, seminars, publications and foreign language certificates are kept at `Τα προσόντα μου` and attached to each application. An entry that is attached to an application cannot be deleted.
+- Study certificates, seminars, publications and foreign language certificates are kept at `Τα προσόντα μου` and attached to each application. On submission the application gets its own copy of every chosen entry and its PDF, so the candidate can change or delete the originals without touching submitted applications. Deleting an application deletes its copies too.
 
 #### Configuration
 

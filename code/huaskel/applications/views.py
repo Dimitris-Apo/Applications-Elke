@@ -34,15 +34,23 @@ def stored_file_response(stored_file, as_attachment = False):
         logger.error('Stored file %s is missing' %stored_file.name)
         raise Http404
 
+def discard_saved_file(stored_file):
+    """
+    Remove a file that was stored for a record that was then not saved. A file
+    that never reached the storage has nothing to remove
+    """
+    if stored_file and getattr(stored_file, '_committed', False):
+        stored_file.delete(save = False)
+
 def attached_documents(application):
     """
     The qualifications of an application, grouped as they are displayed
     """
     return [
-        {'kind' : 'studies', 'label' : _('Πιστοποιητικά σπουδών'), 'items' : application.study_certificates.all()},
-        {'kind' : 'seminars', 'label' : _('Πιστοποιήσεις από σεμινάρια'), 'items' : application.seminar_certificates.all()},
+        {'kind' : 'studies', 'label' : _('Πιστοποιητικά σπουδών'), 'items' : application.studycertificates.all()},
+        {'kind' : 'seminars', 'label' : _('Πιστοποιήσεις από σεμινάρια'), 'items' : application.seminarcertificates.all()},
         {'kind' : 'publications', 'label' : _('Επιστημονικές δημοσιεύσεις'), 'items' : application.publications.all()},
-        {'kind' : 'languages', 'label' : _('Πτυχία ξένων γλωσσών'), 'items' : application.language_certificates.all()},
+        {'kind' : 'languages', 'label' : _('Πτυχία ξένων γλωσσών'), 'items' : application.languagecertificates.all()},
     ]
 
 @login_required
@@ -67,7 +75,7 @@ def programDetail(request, pk):
 
     if request.user.is_authenticated:
         context['application'] = Application.objects.filter(program = program, candidate = request.user).first()
-        context['has_study_certificate'] = request.user.studycertificates.exists()
+        context['has_study_certificate'] = request.user.studycertificates.portfolio().exists()
 
     return render(request, 'applications/program_detail.html', context = context)
 
@@ -106,7 +114,7 @@ def apply(request, pk):
     if existing:
         return redirect('applications:application_detail', pk = existing.pk)
 
-    if not (program.is_open and user.has_complete_profile and user.studycertificates.exists()):
+    if not (program.is_open and user.has_complete_profile and user.studycertificates.portfolio().exists()):
         messages.warning(request, _('Δεν πληρούνται οι προϋποθέσεις υποβολής αίτησης.'))
         return redirect('applications:program_detail', pk = program.pk)
 
@@ -117,9 +125,16 @@ def apply(request, pk):
         try:
             with transaction.atomic():
                 application = form.save()
+                application.attach_copies(form.chosen_qualifications())
         except IntegrityError:
-            # A second submission of the same form
+            # A second submission of the same form, the uploaded file is not needed
+            discard_saved_file(form.instance.application_document)
             return redirect('applications:my_applications')
+        except OSError:
+            logger.exception('Could not copy the qualifications of %s to program %s' %(user.username, program.code))
+            discard_saved_file(form.instance.application_document)
+            messages.error(request, _('Δεν ήταν δυνατή η αντιγραφή των αρχείων των προσόντων σας. Η αίτηση δεν υποβλήθηκε, δοκιμάστε ξανά.'))
+            return redirect('applications:apply', pk = program.pk)
 
         logger.info('User %s applied to program %s' %(user.username, program.code))
         notify_status(application)
@@ -137,7 +152,7 @@ def portfolio(request):
     for kind, form in PORTFOLIO_FORMS.items():
         meta = form._meta.model._meta
         sections.append({'kind' : kind, 'label' : meta.verbose_name_plural,
-                         'items' : form._meta.model.objects.filter(candidate = request.user)})
+                         'items' : form._meta.model.objects.portfolio().filter(candidate = request.user)})
 
     return render(request, 'applications/portfolio.html', context = {'sections' : sections})
 
@@ -163,15 +178,11 @@ def portfolioAdd(request, kind):
 @login_required
 @require_POST
 def portfolioDelete(request, kind, pk):
+    # The applications keep their own copies, so any entry can go
     model = portfolio_form_for(kind)._meta.model
-    item = get_object_or_404(model, pk = pk, candidate = request.user)
-
-    if item.applications.exists():
-        messages.error(request, _('Η καταχώριση έχει επισυναφθεί σε αίτηση και δεν μπορεί να διαγραφεί.'))
-    else:
-        item.delete()
-        messages.success(request, _('Η καταχώριση διαγράφηκε.'))
-
+    item = get_object_or_404(model.objects.portfolio(), pk = pk, candidate = request.user)
+    item.delete()
+    messages.success(request, _('Η καταχώριση διαγράφηκε.'))
     return redirect('applications:portfolio')
 
 # Uploaded files, every download goes through these checks
@@ -184,9 +195,9 @@ def can_read_application(user, application):
 def can_read_document(user, item):
     if item.candidate_id == user.pk:
         return True
-    if user.is_elke:
-        return item.applications.exists()
-    return user.is_evaluator and item.applications.for_evaluator(user).exists()
+    # The entries of the candidate stay private, others only see the copies
+    # that belong to an application they can read
+    return item.application is not None and can_read_application(user, item.application)
 
 @login_required
 def documentFile(request, kind, pk):

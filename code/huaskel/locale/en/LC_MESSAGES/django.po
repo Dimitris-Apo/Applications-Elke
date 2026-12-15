@@ -759,10 +759,6 @@ msgstr "Your application has been submitted."
 msgid "Η καταχώριση αποθηκεύτηκε."
 msgstr "The entry has been saved."
 
-#: applications/views.py:170
-msgid "Η καταχώριση έχει επισυναφθεί σε αίτηση και δεν μπορεί να διαγραφεί."
-msgstr "The entry is attached to an application and cannot be deleted."
-
 #: applications/views.py:173
 msgid "Η καταχώριση διαγράφηκε."
 msgstr "The entry has been deleted."
@@ -943,6 +939,18 @@ msgstr "Show selected only"
 #: applications/templates/applications/widgets/searchable_checkbox_list.html
 msgid "Επιλέχθηκαν {selected} από {total}"
 msgstr "{selected} of {total} selected"
+
+#: applications/views.py
+msgid "Δεν ήταν δυνατή η αντιγραφή των αρχείων των προσόντων σας. Η αίτηση δεν υποβλήθηκε, δοκιμάστε ξανά."
+msgstr "Your qualification files could not be copied. The application was not submitted, please try again."
+
+#: applications/templates/applications/portfolio.html
+msgid "Κάθε αίτηση κρατά δικό της αντίγραφο, οπότε μια αλλαγή ή διαγραφή εδώ δεν επηρεάζει τις αιτήσεις που έχετε ήδη υποβάλει."
+msgstr "Each application keeps its own copy, so changing or deleting an entry here does not affect applications you have already submitted."
+
+#: applications/templates/applications/apply.html
+msgid "Η αίτηση κρατά αντίγραφο των προσόντων και των αρχείων που επιλέγετε."
+msgstr "The application keeps a copy of the qualifications and files you choose."
 
 #~ msgid "Όνομα χρήστη:"
 #~ msgstr "Given name:"

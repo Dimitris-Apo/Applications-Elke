@@ -62,29 +62,37 @@ PORTFOLIO_FORMS = {
     'languages': languageCertificateForm,
 }
 
+def qualification_field(model, required = False):
+    return forms.ModelMultipleChoiceField(model.objects.none(), required = required, widget = forms.CheckboxSelectMultiple,
+                                          label = model._meta.verbose_name_plural)
+
 class applicationForm(forms.ModelForm):
     """
-    Form for applying to a programme, the candidate only picks from
-    his or her own qualifications
+    Form for applying to a programme, the candidate only picks from his or
+    her own qualifications and the application keeps a copy of each one
     """
+    study_certificates = qualification_field(StudyCertificate, required = True)
+    seminar_certificates = qualification_field(SeminarCertificate)
+    publications = qualification_field(Publication)
+    language_certificates = qualification_field(LanguageCertificate)
+
+    QUALIFICATIONS = ['study_certificates', 'seminar_certificates', 'publications', 'language_certificates']
+    field_order = ['application_document'] + QUALIFICATIONS + ['comments']
+
     class Meta:
         model = Application
-        fields = ['application_document', 'study_certificates', 'seminar_certificates',
-                  'publications', 'language_certificates', 'comments']
-        widgets = {
-            'study_certificates': forms.CheckboxSelectMultiple,
-            'seminar_certificates': forms.CheckboxSelectMultiple,
-            'publications': forms.CheckboxSelectMultiple,
-            'language_certificates': forms.CheckboxSelectMultiple,
-            'comments': forms.Textarea(attrs = {'rows': 4}),
-        }
+        fields = ['application_document', 'comments']
+        widgets = {'comments': forms.Textarea(attrs = {'rows': 4})}
 
     def __init__(self, *args, candidate, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['study_certificates'].queryset = candidate.studycertificates.all()
-        self.fields['seminar_certificates'].queryset = candidate.seminarcertificates.all()
-        self.fields['publications'].queryset = candidate.publications.all()
-        self.fields['language_certificates'].queryset = candidate.languagecertificates.all()
+        self.fields['study_certificates'].queryset = candidate.studycertificates.portfolio()
+        self.fields['seminar_certificates'].queryset = candidate.seminarcertificates.portfolio()
+        self.fields['publications'].queryset = candidate.publications.portfolio()
+        self.fields['language_certificates'].queryset = candidate.languagecertificates.portfolio()
+
+    def chosen_qualifications(self):
+        return [item for name in self.QUALIFICATIONS for item in self.cleaned_data[name]]
 
 class statusForm(forms.ModelForm):
     """

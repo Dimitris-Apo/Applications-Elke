@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.core.files import File
 from django.core.validators import FileExtensionValidator, MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models.signals import post_delete
@@ -81,16 +82,49 @@ class Program(models.Model):
         return self.is_active and self.deadline >= timezone.now()
 
 
+class CandidateDocumentQuerySet(models.QuerySet):
+
+    def portfolio(self):
+        """
+        The entries the candidate keeps, without the copies of applications
+        """
+        return self.filter(application__isnull = True)
+
+
 class CandidateDocument(models.Model):
     """
-    A qualification the candidate keeps once and attaches to any application
+    A qualification the candidate keeps once and attaches to any application.
+    Each application gets its own copy, record and file, so the candidate can
+    change or delete the original at any time
     """
     candidate = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete = models.CASCADE, related_name = '%(class)ss')
+    # Empty for the entries of the candidate, set for the copies of an application
+    application = models.ForeignKey('Application', on_delete = models.CASCADE, related_name = '%(class)ss',
+                                    null = True, blank = True, editable = False)
     created_at = models.DateTimeField(auto_now_add = True)
+
+    objects = CandidateDocumentQuerySet.as_manager()
 
     class Meta:
         abstract = True
         ordering = ['-created_at']
+
+    def copy_to(self, application):
+        """
+        Copy the record and its file into the application
+        """
+        copy = type(self).objects.get(pk = self.pk)
+        copy.pk = None
+        copy.application = application
+        if self.document:
+            with self.document.open('rb') as source:
+                copy.document.save(os.path.basename(self.document.name), File(source), save = False)
+        try:
+            copy.save()
+        except Exception:
+            copy.document.delete(save = False)
+            raise
+        return copy
 
 
 class StudyCertificate(CandidateDocument):
@@ -182,10 +216,6 @@ class Application(models.Model):
     candidate = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete = models.CASCADE, related_name = 'applications')
     status = models.CharField(_('Κατάσταση'), max_length = 20, choices = Status.choices, default = Status.SUBMITTED, db_index = True)
     application_document = models.FileField(_('Έγγραφο αίτησης (PDF)'), upload_to = document_path, validators = PDF_VALIDATORS)
-    study_certificates = models.ManyToManyField(StudyCertificate, related_name = 'applications', verbose_name = _('Πιστοποιητικά σπουδών'))
-    seminar_certificates = models.ManyToManyField(SeminarCertificate, related_name = 'applications', blank = True, verbose_name = _('Πιστοποιήσεις από σεμινάρια'))
-    publications = models.ManyToManyField(Publication, related_name = 'applications', blank = True, verbose_name = _('Επιστημονικές δημοσιεύσεις'))
-    language_certificates = models.ManyToManyField(LanguageCertificate, related_name = 'applications', blank = True, verbose_name = _('Πτυχία ξένων γλωσσών'))
     comments = models.TextField(_('Επιπλέον σχόλια'), blank = True)
     submitted_at = models.DateTimeField(_('Ημερομηνία υποβολής'), auto_now_add = True)
     updated_at = models.DateTimeField(auto_now = True)
@@ -202,6 +232,21 @@ class Application(models.Model):
 
     def __str__(self):
         return '%s: %s' % (self.candidate, self.program.code)
+
+    def attach_copies(self, documents):
+        """
+        Copy the chosen qualifications into the application. If one fails, the
+        files copied so far are removed and the error is raised again
+        """
+        copies = []
+        try:
+            for document in documents:
+                copies.append(document.copy_to(self))
+        except Exception:
+            for copy in copies:
+                copy.document.delete(save = False)
+            raise
+        return copies
 
     @property
     def status_badge(self):
