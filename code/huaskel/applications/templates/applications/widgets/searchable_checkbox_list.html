@@ -1,0 +1,23 @@
+{% load i18n %}
+<div class="searchable-list{% if 'is-invalid' in widget.attrs.class %} is-invalid{% endif %}" data-searchable-list>
+  <div class="d-flex flex-wrap align-items-center mb-2">
+    <div class="input-group input-group-sm searchable-list-search mr-3">
+      <div class="input-group-prepend"><span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span></div>
+      <input type="search" class="form-control" id="{{ widget.attrs.id }}" placeholder="{% trans 'Αναζήτηση…' %}" autocomplete="off" data-search>
+    </div>
+    <div class="custom-control custom-switch small my-1">
+      <input type="checkbox" class="custom-control-input" id="{{ widget.attrs.id }}_selected_only" data-selected-only>
+      <label class="custom-control-label" for="{{ widget.attrs.id }}_selected_only">{% trans 'Εμφάνιση μόνο των επιλεγμένων' %}</label>
+    </div>
+  </div>
+  <div class="list-group searchable-list-items">
+    {% for group_name, group_choices, group_index in widget.optgroups %}{% for option in group_choices %}
+    <label class="list-group-item list-group-item-action" data-item>
+      <input type="checkbox" name="{{ option.name }}" value="{{ option.value|stringformat:'s' }}"{% if option.selected %} checked{% endif %}>
+      <span>{{ option.label }}</span>
+    </label>
+    {% endfor %}{% endfor %}
+    <div class="list-group-item text-muted" data-no-match hidden>{% trans 'Κανένα αποτέλεσμα' %}</div>
+  </div>
+  <div class="small text-muted mt-1" data-count data-template="{% trans 'Επιλέχθηκαν {selected} από {total}' %}"></div>
+</div>

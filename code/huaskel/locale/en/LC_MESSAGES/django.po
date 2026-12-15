@@ -936,6 +936,14 @@ msgstr ": sort ascending"
 msgid ": φθίνουσα ταξινόμηση"
 msgstr ": sort descending"
 
+#: applications/templates/applications/widgets/searchable_checkbox_list.html
+msgid "Εμφάνιση μόνο των επιλεγμένων"
+msgstr "Show selected only"
+
+#: applications/templates/applications/widgets/searchable_checkbox_list.html
+msgid "Επιλέχθηκαν {selected} από {total}"
+msgstr "{selected} of {total} selected"
+
 #~ msgid "Όνομα χρήστη:"
 #~ msgstr "Given name:"
 

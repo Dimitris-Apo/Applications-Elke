@@ -4,6 +4,7 @@ from django.contrib.auth import get_user_model
 from django.utils.translation import gettext_lazy as _
 from .models import (Application, Evaluation, LanguageCertificate, Program, Publication,
                      SeminarCertificate, StudyCertificate)
+from .widgets import SearchableCheckboxList
 
 def evaluator_label(user):
     name = user.get_full_name()
@@ -23,7 +24,7 @@ class programForm(forms.ModelForm):
         fields = ['title', 'code', 'description', 'deadline', 'application_template', 'evaluators', 'is_active']
         widgets = {
             'description': forms.Textarea(attrs = {'rows': 5}),
-            'evaluators': forms.CheckboxSelectMultiple,
+            'evaluators': SearchableCheckboxList,
         }
 
     def __init__(self, *args, **kwargs):
