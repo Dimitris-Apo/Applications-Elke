@@ -904,6 +904,38 @@ msgstr "Open"
 msgid "Έληξε"
 msgstr "Closed"
 
+#: applications/templates/applications/_datatables_js.html
+msgid "Αναζήτηση…"
+msgstr "Search…"
+
+#: applications/templates/applications/_datatables_js.html
+msgid "Εμφάνιση _MENU_ ανά σελίδα"
+msgstr "Show _MENU_ per page"
+
+#: applications/templates/applications/_datatables_js.html
+msgid "_START_ έως _END_ από _TOTAL_"
+msgstr "_START_ to _END_ of _TOTAL_"
+
+#: applications/templates/applications/_datatables_js.html
+msgid "Κανένα αποτέλεσμα"
+msgstr "No results"
+
+#: applications/templates/applications/_datatables_js.html
+msgid "(από _MAX_ συνολικά)"
+msgstr "(of _MAX_ in total)"
+
+#: applications/templates/applications/_datatables_js.html
+msgid "Δεν βρέθηκαν αποτελέσματα."
+msgstr "No matching results."
+
+#: applications/templates/applications/_datatables_js.html
+msgid ": αύξουσα ταξινόμηση"
+msgstr ": sort ascending"
+
+#: applications/templates/applications/_datatables_js.html
+msgid ": φθίνουσα ταξινόμηση"
+msgstr ": sort descending"
+
 #~ msgid "Όνομα χρήστη:"
 #~ msgstr "Given name:"
 

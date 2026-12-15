@@ -1,0 +1,25 @@
+{% load i18n %}
+{% load static %}
+<script src="https://cdn.jsdelivr.net/npm/datatables.net@1.13.8/js/jquery.dataTables.min.js" integrity="sha384-EA0TH5FL18lz8e2FL4CeUXiVOMJ3ppD6fZo3QkEgERDV68Qa6ok9LFz0xQe2NLNv" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/datatables.net-bs4@1.13.8/js/dataTables.bootstrap4.min.js" integrity="sha384-vCX+UFRnh1Gp0hr9dL82snXI1HvdBaApGHMjbewoGQ69VkYcHt9jvTy+Q4CAWwPX" crossorigin="anonymous"></script>
+<script id="datatable-language" type="application/json">{
+  "search": "",
+  "searchPlaceholder": "{% filter escapejs %}{% trans 'Αναζήτηση…' %}{% endfilter %}",
+  "lengthMenu": "{% filter escapejs %}{% trans 'Εμφάνιση _MENU_ ανά σελίδα' %}{% endfilter %}",
+  "info": "{% filter escapejs %}{% trans '_START_ έως _END_ από _TOTAL_' %}{% endfilter %}",
+  "infoEmpty": "{% filter escapejs %}{% trans 'Κανένα αποτέλεσμα' %}{% endfilter %}",
+  "infoFiltered": "{% filter escapejs %}{% trans '(από _MAX_ συνολικά)' %}{% endfilter %}",
+  "zeroRecords": "{% filter escapejs %}{% trans 'Δεν βρέθηκαν αποτελέσματα.' %}{% endfilter %}",
+  "emptyTable": "{% filter escapejs %}{% trans 'Κανένα αποτέλεσμα' %}{% endfilter %}",
+  "paginate": {
+    "first": "«",
+    "last": "»",
+    "next": "{% filter escapejs %}{% trans 'Επόμενη' %}{% endfilter %}",
+    "previous": "{% filter escapejs %}{% trans 'Προηγούμενη' %}{% endfilter %}"
+  },
+  "aria": {
+    "sortAscending": "{% filter escapejs %}{% trans ': αύξουσα ταξινόμηση' %}{% endfilter %}",
+    "sortDescending": "{% filter escapejs %}{% trans ': φθίνουσα ταξινόμηση' %}{% endfilter %}"
+  }
+}</script>
+<script src="{% static 'applications/datatables.js' %}"></script>

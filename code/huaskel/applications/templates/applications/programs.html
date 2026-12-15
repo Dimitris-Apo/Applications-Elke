@@ -1,24 +1,39 @@
 {% extends 'accounts/afterbase.html' %}
 {% load i18n %}
+{% block extra_head %}{% include 'applications/_datatables_css.html' %}{% endblock %}
 {% block middle %}
 <div class="page-head">
   <h1>{% trans 'Ανοιχτά προγράμματα' %}</h1>
 </div>
-{% for program in programs %}
-<div class="card mb-3">
-  <div class="card-body">
-    <h2 class="h5 card-title"><a href="{% url 'applications:program_detail' program.pk %}">{{ program.title }}</a></h2>
-    <h3 class="h6 card-subtitle text-muted mb-2">{{ program.code }}</h3>
-    <p class="card-text">{{ program.description|truncatewords:40 }}</p>
-    <p class="card-text"><small><i class="bi bi-calendar-event mr-1" aria-hidden="true"></i>{% trans 'Προθεσμία υποβολής:' %} {{ program.deadline|date:'d/m/Y H:i' }}</small></p>
-  </div>
-</div>
-{% empty %}
 <div class="card">
+  {% if programs %}
+  <table class="table table-hover js-datatable" data-order='[[2, "asc"]]'>
+    <thead>
+      <tr>
+        <th>{% trans 'Τίτλος' %}</th>
+        <th>{% trans 'Κωδικός έργου' %}</th>
+        <th>{% trans 'Προθεσμία υποβολής' %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for program in programs %}
+      <tr>
+        <td>
+          <a href="{% url 'applications:program_detail' program.pk %}"><strong>{{ program.title }}</strong></a>
+          {% if program.description %}<div class="small text-muted">{{ program.description|truncatewords:25 }}</div>{% endif %}
+        </td>
+        <td class="text-nowrap">{{ program.code }}</td>
+        <td class="text-nowrap" data-order="{{ program.deadline|date:'c' }}">{{ program.deadline|date:'d/m/Y H:i' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
   <div class="empty-state">
     <i class="bi bi-calendar-x" aria-hidden="true"></i>
     <p class="mb-0">{% trans 'Δεν υπάρχουν ανοιχτά προγράμματα αυτή τη στιγμή.' %}</p>
   </div>
+  {% endif %}
 </div>
-{% endfor %}
 {% endblock %}
+{% block scripts %}{% include 'applications/_datatables_js.html' %}{% endblock %}

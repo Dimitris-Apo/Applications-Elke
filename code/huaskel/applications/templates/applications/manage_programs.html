@@ -1,5 +1,6 @@
 {% extends 'accounts/afterbase.html' %}
 {% load i18n %}
+{% block extra_head %}{% include 'applications/_datatables_css.html' %}{% endblock %}
 {% block middle %}
 <div class="page-head">
   <h1>{% trans 'Διαχείριση προγραμμάτων' %}</h1>
@@ -10,32 +11,30 @@
 
 <div class="card">
   {% if programs %}
-  <div class="table-responsive">
-    <table class="table table-hover">
-      <thead>
-        <tr>
-          <th>{% trans 'Κωδικός έργου' %}</th>
-          <th>{% trans 'Τίτλος' %}</th>
-          <th>{% trans 'Προθεσμία υποβολής' %}</th>
-          <th>{% trans 'Δημοσιευμένο' %}</th>
-          <th>{% trans 'Αξιολογητές' %}</th>
-          <th>{% trans 'Αιτήσεις' %}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for program in programs %}
-        <tr>
-          <td><a href="{% url 'applications:manage_program_edit' program.pk %}">{{ program.code }}</a></td>
-          <td>{{ program.title }}</td>
-          <td>{{ program.deadline|date:'d/m/Y H:i' }}</td>
-          <td>{% if program.is_active %}<span class="badge badge-success">{{ program.is_active|yesno }}</span>{% else %}<span class="badge badge-secondary">{{ program.is_active|yesno }}</span>{% endif %}</td>
-          <td>{% if program.evaluator_count %}{{ program.evaluator_count }}{% else %}<span class="text-danger">0</span>{% endif %}</td>
-          <td><a href="{% url 'applications:manage_list' %}?program={{ program.pk }}">{{ program.application_count }}</a></td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
+  <table class="table table-hover js-datatable" data-order='[[2, "desc"]]'>
+    <thead>
+      <tr>
+        <th>{% trans 'Κωδικός έργου' %}</th>
+        <th>{% trans 'Τίτλος' %}</th>
+        <th>{% trans 'Προθεσμία υποβολής' %}</th>
+        <th>{% trans 'Δημοσιευμένο' %}</th>
+        <th>{% trans 'Αξιολογητές' %}</th>
+        <th>{% trans 'Αιτήσεις' %}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for program in programs %}
+      <tr>
+        <td class="text-nowrap"><a href="{% url 'applications:manage_program_edit' program.pk %}">{{ program.code }}</a></td>
+        <td>{{ program.title }}</td>
+        <td class="text-nowrap" data-order="{{ program.deadline|date:'c' }}">{{ program.deadline|date:'d/m/Y H:i' }}</td>
+        <td>{% if program.is_active %}<span class="badge badge-success">{{ program.is_active|yesno }}</span>{% else %}<span class="badge badge-secondary">{{ program.is_active|yesno }}</span>{% endif %}</td>
+        <td data-order="{{ program.evaluator_count }}">{% if program.evaluator_count %}{{ program.evaluator_count }}{% else %}<span class="text-danger">0</span>{% endif %}</td>
+        <td data-order="{{ program.application_count }}"><a href="{% url 'applications:manage_list' %}?program={{ program.pk }}">{{ program.application_count }}</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
   {% else %}
   <div class="empty-state">
     <i class="bi bi-folder2" aria-hidden="true"></i>
@@ -43,5 +42,5 @@
   </div>
   {% endif %}
 </div>
-{% include 'applications/_pagination.html' with page=programs %}
 {% endblock %}
+{% block scripts %}{% include 'applications/_datatables_js.html' %}{% endblock %}

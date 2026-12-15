@@ -292,11 +292,12 @@ def manageDelete(request, pk):
 
 @elke_required
 def managePrograms(request):
-    # Two counts over different relations multiply each other without distinct
+    # Two counts over different relations multiply each other without distinct.
+    # The page searches and pages the table itself, so every programme is sent
     all_programs = Program.objects.annotate(
         application_count = Count('applications', distinct = True),
         evaluator_count = Count('evaluators', distinct = True)).order_by('-deadline')
-    return render(request, 'applications/manage_programs.html', context = {'programs' : paginate(request, all_programs)})
+    return render(request, 'applications/manage_programs.html', context = {'programs' : all_programs})
 
 @elke_required
 def manageProgramEdit(request, pk = None):
