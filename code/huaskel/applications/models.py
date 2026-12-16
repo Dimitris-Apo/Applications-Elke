@@ -5,6 +5,7 @@ from django.core.validators import FileExtensionValidator, MaxValueValidator, Mi
 from django.db import models
 from django.db.models.signals import post_delete
 from django.utils import timezone
+from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 import os
 import uuid
@@ -101,6 +102,10 @@ class CandidateDocument(models.Model):
     # Empty for the entries of the candidate, set for the copies of an application
     application = models.ForeignKey('Application', on_delete = models.CASCADE, related_name = '%(class)ss',
                                     null = True, blank = True, editable = False)
+    # The entry a copy was made from, so the edit form of an application shows
+    # each qualification once. Emptied when the candidate deletes the entry
+    source = models.ForeignKey('self', on_delete = models.SET_NULL, related_name = '+',
+                               null = True, blank = True, editable = False)
     created_at = models.DateTimeField(auto_now_add = True)
 
     objects = CandidateDocumentQuerySet.as_manager()
@@ -116,9 +121,10 @@ class CandidateDocument(models.Model):
         copy = type(self).objects.get(pk = self.pk)
         copy.pk = None
         copy.application = application
+        copy.source = self
         if self.document:
-            with self.document.open('rb') as source:
-                copy.document.save(os.path.basename(self.document.name), File(source), save = False)
+            with self.document.open('rb') as original:
+                copy.document.save(os.path.basename(self.document.name), File(original), save = False)
         try:
             copy.save()
         except Exception:
@@ -232,6 +238,51 @@ class Application(models.Model):
 
     def __str__(self):
         return '%s: %s' % (self.candidate, self.program.code)
+
+    @cached_property
+    def review_started(self):
+        """
+        Review starts when ELKE moves the application on from submitted, or
+        once someone has scored it, even if ELKE moved it back
+        """
+        return self.status != self.Status.SUBMITTED or self.evaluations.exists()
+
+    @property
+    def can_be_deleted(self):
+        """
+        The candidate may withdraw the application until its review starts
+        """
+        return not self.review_started
+
+    @property
+    def can_be_edited(self):
+        """
+        The candidate may change the application until its review starts, but
+        not after the deadline of the programme
+        """
+        return not self.review_started and self.program.is_open
+
+    def copies(self):
+        """
+        The copies of qualifications that belong to the application
+        """
+        return [copy for related in (self.studycertificates, self.seminarcertificates,
+                                     self.publications, self.languagecertificates)
+                for copy in related.all()]
+
+    def update_copies(self, chosen):
+        """
+        Keep the chosen copies, copy the newly chosen entries of the candidate
+        and remove the copies that were not chosen. Removing comes last, so a
+        failed copy leaves the application as it was
+        """
+        chosen = list(chosen)
+        kept = {(type(item), item.pk) for item in chosen if item.application_id == self.pk}
+        current = self.copies()
+        self.attach_copies(item for item in chosen if item.application_id is None)
+        for copy in current:
+            if (type(copy), copy.pk) not in kept:
+                copy.delete()
 
     def attach_copies(self, documents):
         """

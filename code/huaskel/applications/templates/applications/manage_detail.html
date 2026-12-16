@@ -43,7 +43,9 @@
           {{ form|crispy }}
           <button type="submit" class="btn btn-primary btn-block">{% trans 'Αλλαγή κατάστασης' %}</button>
         </form>
-        <a class="btn btn-outline-danger btn-block mt-2" href="{% url 'applications:manage_delete' application.pk %}"><i class="bi bi-trash mr-1" aria-hidden="true"></i>{% trans 'Διαγραφή αίτησης' %}</a>
+        {% if application.status == 'submitted' %}
+        <p class="small text-muted mt-3 mb-0">{% trans 'Ο υποψήφιος μπορεί να αλλάξει ή να διαγράψει την αίτηση μέχρι να ξεκινήσει η αξιολόγησή της.' %}</p>
+        {% endif %}
       </div>
     </div>
 

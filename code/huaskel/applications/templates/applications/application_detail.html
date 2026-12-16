@@ -14,5 +14,24 @@
   <div class="col-lg-8">
     {% include 'applications/_application_summary.html' %}
   </div>
+
+  <div class="col-lg-4">
+    <div class="card mb-4">
+      <div class="card-header"><i class="bi bi-pencil-square" aria-hidden="true"></i>{% trans 'Αλλαγές' %}</div>
+      <div class="card-body">
+        {% if application.can_be_edited %}
+        <p class="text-muted">{% trans 'Μπορείτε να αλλάξετε ή να διαγράψετε την αίτηση μέχρι να ξεκινήσει η αξιολόγησή της.' %}</p>
+        <a class="btn btn-primary btn-block" href="{% url 'applications:application_edit' application.pk %}"><i class="bi bi-pencil mr-1" aria-hidden="true"></i>{% trans 'Επεξεργασία αίτησης' %}</a>
+        {% elif application.can_be_deleted %}
+        <p class="text-muted">{% trans 'Η προθεσμία έληξε, οπότε η αίτηση δεν αλλάζει πια. Μπορείτε ακόμα να τη διαγράψετε μέχρι να ξεκινήσει η αξιολόγησή της.' %}</p>
+        {% else %}
+        <p class="text-muted mb-0"><i class="bi bi-lock mr-1" aria-hidden="true"></i>{% trans 'Η αξιολόγηση της αίτησης ξεκίνησε, οπότε δεν μπορεί πλέον να αλλάξει ή να διαγραφεί.' %}</p>
+        {% endif %}
+        {% if application.can_be_deleted %}
+        <a class="btn btn-outline-danger btn-block mt-2" href="{% url 'applications:application_delete' application.pk %}"><i class="bi bi-trash mr-1" aria-hidden="true"></i>{% trans 'Διαγραφή αίτησης' %}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
 </div>
 {% endblock %}

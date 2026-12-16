@@ -612,14 +612,20 @@ msgstr "There are no applications to evaluate."
 msgid "Διαγραφή αίτησης"
 msgstr "Delete application"
 
-#: applications/templates/applications/manage_delete.html:6
+#: applications/templates/applications/application_delete.html
 #, python-format
-msgid ""
-"Η αίτηση του %(candidate)s στο πρόγραμμα %(program)s θα διαγραφεί οριστικά, "
-"μαζί με το έγγραφο αίτησης και τις αξιολογήσεις της."
-msgstr "The application of %(candidate)s to programme %(program)s will be permanently deleted, along with its application document and evaluations."
+msgid "Η αίτησή σας στο πρόγραμμα «%(program)s» θα διαγραφεί οριστικά, μαζί με το έγγραφο αίτησης και τα αντίγραφα των προσόντων της."
+msgstr "Your application to the programme “%(program)s” will be permanently deleted, along with its application document and the copies of its qualifications."
 
-#: applications/templates/applications/manage_delete.html:10
+#: applications/templates/applications/application_delete.html
+msgid "Μπορείτε να υποβάλετε νέα αίτηση μέχρι τη λήξη της προθεσμίας."
+msgstr "You can submit a new application until the deadline."
+
+#: applications/templates/applications/application_delete.html
+msgid "Η προθεσμία του προγράμματος έληξε, οπότε δεν θα μπορείτε να υποβάλετε νέα αίτηση."
+msgstr "The deadline of the programme has passed, so you will not be able to submit a new application."
+
+#: applications/templates/applications/application_delete.html
 msgid "Οριστική διαγραφή"
 msgstr "Delete permanently"
 
@@ -779,9 +785,9 @@ msgstr "The status changed and the candidate has been notified."
 msgid "Η κατάσταση άλλαξε, αλλά το e-mail προς τον υποψήφιο απέτυχε."
 msgstr "The status changed, but the e-mail to the candidate failed."
 
-#: applications/views.py:284
-msgid "Η αίτηση διαγράφηκε."
-msgstr "The application has been deleted."
+#: applications/views.py
+msgid "Η αίτησή σας διαγράφηκε."
+msgstr "Your application has been deleted."
 
 #: applications/views.py:301
 msgid "Το πρόγραμμα αποθηκεύτηκε."
@@ -951,6 +957,63 @@ msgstr "Each application keeps its own copy, so changing or deleting an entry he
 #: applications/templates/applications/apply.html
 msgid "Η αίτηση κρατά αντίγραφο των προσόντων και των αρχείων που επιλέγετε."
 msgstr "The application keeps a copy of the qualifications and files you choose."
+
+#: applications/forms.py
+msgid "δεν υπάρχει πλέον στα προσόντα σας"
+msgstr "no longer in your qualifications"
+
+#: applications/forms.py
+msgid "Αφήστε το κενό για να κρατήσετε το τρέχον έγγραφο."
+msgstr "Leave empty to keep the current document."
+
+#: applications/views.py
+msgid "Η αίτηση δεν μπορεί πλέον να αλλάξει."
+msgstr "The application can no longer be changed."
+
+#: applications/views.py
+msgid "Η αίτηση δεν μπορεί πλέον να διαγραφεί."
+msgstr "The application can no longer be deleted."
+
+#: applications/views.py
+msgid "Δεν ήταν δυνατή η αντιγραφή των αρχείων των προσόντων σας. Οι αλλαγές δεν αποθηκεύτηκαν, δοκιμάστε ξανά."
+msgstr "Your qualification files could not be copied. Your changes were not saved, please try again."
+
+#: applications/views.py
+msgid "Οι αλλαγές στην αίτησή σας αποθηκεύτηκαν."
+msgstr "The changes to your application have been saved."
+
+#: applications/templates/applications/application_detail.html
+msgid "Αλλαγές"
+msgstr "Changes"
+
+#: applications/templates/applications/application_detail.html
+#: applications/templates/applications/apply.html
+msgid "Επεξεργασία αίτησης"
+msgstr "Edit application"
+
+#: applications/templates/applications/application_detail.html
+msgid "Μπορείτε να αλλάξετε ή να διαγράψετε την αίτηση μέχρι να ξεκινήσει η αξιολόγησή της."
+msgstr "You can change or delete the application until its evaluation starts."
+
+#: applications/templates/applications/application_detail.html
+msgid "Η προθεσμία έληξε, οπότε η αίτηση δεν αλλάζει πια. Μπορείτε ακόμα να τη διαγράψετε μέχρι να ξεκινήσει η αξιολόγησή της."
+msgstr "The deadline has passed, so the application can no longer change. You can still delete it until its evaluation starts."
+
+#: applications/templates/applications/application_detail.html
+msgid "Η αξιολόγηση της αίτησης ξεκίνησε, οπότε δεν μπορεί πλέον να αλλάξει ή να διαγραφεί."
+msgstr "The evaluation of the application has started, so it can no longer be changed or deleted."
+
+#: applications/templates/applications/apply.html
+msgid "Τρέχον έγγραφο αίτησης"
+msgstr "Current application document"
+
+#: applications/templates/applications/apply.html
+msgid "Αποθήκευση αλλαγών"
+msgstr "Save changes"
+
+#: applications/templates/applications/manage_detail.html
+msgid "Ο υποψήφιος μπορεί να αλλάξει ή να διαγράψει την αίτηση μέχρι να ξεκινήσει η αξιολόγησή της."
+msgstr "The candidate can change or delete the application until its evaluation starts."
 
 #~ msgid "Όνομα χρήστη:"
 #~ msgstr "Given name:"

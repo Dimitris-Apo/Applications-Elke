@@ -129,7 +129,7 @@ The `applications` app is the submission system for the research programmes of E
 
 Authorization uses two Django groups, created by a migration:
 
-- `ELKE`: changes the status of applications, deletes them, manages programmes and picks the evaluators of each programme. Superusers have this role as well.
+- `ELKE`: changes the status of applications, manages programmes and picks the evaluators of each programme. Superusers have this role as well. Applications are deleted only at the Django admin site, together with their files.
 - `Evaluators`: scores the applications that are in the `Σε αξιολόγηση` status, and only those of the programmes ELKE assigned them to.
 
 Everyone else is a candidate and only sees his or her own applications. To give someone a role, add the user to the group at the Django admin site. University users appear there after their first login. A new evaluator sees nothing until ELKE ticks his or her name in the form of a programme (`Διαχείριση προγραμμάτων` → programme code → `Αξιολογητές`).
@@ -139,6 +139,7 @@ Everyone else is a candidate and only sees his or her own applications. To give 
 - `@hua.gr` users log in through LDAP and complete their phone, address and date of birth at their profile page.
 - External candidates register with a one-time link sent to their e-mail (`/accounts/register/`), which expires after 2 days. They log in against the Django user table and can reset their password from the login page.
 - Study certificates, seminars, publications and foreign language certificates are kept at `Τα προσόντα μου` and attached to each application. On submission the application gets its own copy of every chosen entry and its PDF, so the candidate can change or delete the originals without touching submitted applications. Deleting an application deletes its copies too.
+- The candidate can edit an application (document, qualifications, comments) or delete it while it is `Υποβλήθηκε` and nobody has scored it. Editing also ends at the deadline of the programme, deleting does not. Once ELKE moves the application on, it stays as it is.
 
 #### Configuration
 

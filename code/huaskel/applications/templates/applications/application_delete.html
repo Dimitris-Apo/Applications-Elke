@@ -1,0 +1,21 @@
+{% extends 'accounts/afterbase.html' %}
+{% load i18n %}
+{% block middle %}
+<div class="card notice-card">
+  <div class="card-body p-5">
+    <i class="bi bi-exclamation-triangle text-danger" aria-hidden="true"></i>
+    <h1 class="h4 mt-3">{% trans 'Διαγραφή αίτησης' %}</h1>
+    <p>{% blocktrans with program=application.program.title %}Η αίτησή σας στο πρόγραμμα «{{ program }}» θα διαγραφεί οριστικά, μαζί με το έγγραφο αίτησης και τα αντίγραφα των προσόντων της.{% endblocktrans %}</p>
+    {% if application.program.is_open %}
+    <p class="text-muted">{% trans 'Μπορείτε να υποβάλετε νέα αίτηση μέχρι τη λήξη της προθεσμίας.' %}</p>
+    {% else %}
+    <p class="text-muted">{% trans 'Η προθεσμία του προγράμματος έληξε, οπότε δεν θα μπορείτε να υποβάλετε νέα αίτηση.' %}</p>
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">{% trans 'Οριστική διαγραφή' %}</button>
+      <a class="btn btn-link" href="{% url 'applications:application_detail' application.pk %}">{% trans 'Ακύρωση' %}</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

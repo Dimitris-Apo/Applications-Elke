@@ -15,16 +15,16 @@
       <ul class="navbar-nav mr-auto">
         <li class="nav-item {% active 'programs' 'program_detail' 'apply' %}"><a class="nav-link" href="{% url 'applications:programs' %}">{% trans 'Προγράμματα' %}</a></li>
         {% if user.is_authenticated %}
-        <li class="nav-item {% active 'my_applications' 'application_detail' %}"><a class="nav-link" href="{% url 'applications:my_applications' %}">{% trans 'Οι αιτήσεις μου' %}</a></li>
+        <li class="nav-item {% active 'my_applications' 'application_detail' 'application_edit' 'application_delete' %}"><a class="nav-link" href="{% url 'applications:my_applications' %}">{% trans 'Οι αιτήσεις μου' %}</a></li>
         <li class="nav-item {% active 'portfolio' 'portfolio_add' %}"><a class="nav-link" href="{% url 'applications:portfolio' %}">{% trans 'Τα προσόντα μου' %}</a></li>
         {% if user.is_evaluator %}
         <li class="nav-item {% active 'evaluation_list' 'evaluation_detail' %}"><a class="nav-link" href="{% url 'applications:evaluation_list' %}">{% trans 'Αξιολόγηση' %}</a></li>
         {% endif %}
         {% if user.is_elke %}
-        <li class="nav-item dropdown {% active 'manage_list' 'manage_detail' 'manage_delete' 'manage_programs' 'manage_program_add' 'manage_program_edit' %}">
+        <li class="nav-item dropdown {% active 'manage_list' 'manage_detail' 'manage_programs' 'manage_program_add' 'manage_program_edit' %}">
           <a class="nav-link dropdown-toggle" href="#" id="manage-menu" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{% trans 'Διαχείριση' %}</a>
           <div class="dropdown-menu" aria-labelledby="manage-menu">
-            <a class="dropdown-item {% active 'manage_list' 'manage_detail' 'manage_delete' %}" href="{% url 'applications:manage_list' %}"><i class="bi bi-inbox mr-2" aria-hidden="true"></i>{% trans 'Διαχείριση αιτήσεων' %}</a>
+            <a class="dropdown-item {% active 'manage_list' 'manage_detail' %}" href="{% url 'applications:manage_list' %}"><i class="bi bi-inbox mr-2" aria-hidden="true"></i>{% trans 'Διαχείριση αιτήσεων' %}</a>
             <a class="dropdown-item {% active 'manage_programs' 'manage_program_add' 'manage_program_edit' %}" href="{% url 'applications:manage_programs' %}"><i class="bi bi-folder2-open mr-2" aria-hidden="true"></i>{% trans 'Διαχείριση προγραμμάτων' %}</a>
           </div>
         </li>

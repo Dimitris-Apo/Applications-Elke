@@ -4,7 +4,7 @@
 {% block middle %}
 <div class="page-head">
   <div>
-    <h1>{% trans 'Αίτηση στο πρόγραμμα' %}</h1>
+    <h1>{% if application %}{% trans 'Επεξεργασία αίτησης' %}{% else %}{% trans 'Αίτηση στο πρόγραμμα' %}{% endif %}</h1>
     <p class="page-subtitle">{{ program.title }} ({{ program.code }})</p>
   </div>
 </div>
@@ -15,10 +15,18 @@
       <div class="card-body p-4">
         <form method="post" enctype="multipart/form-data">
           {% csrf_token %}
+          {% if application %}
+          <p class="mb-3"><a href="{% url 'applications:application_file' application.pk %}" target="_blank"><i class="bi bi-file-earmark-pdf mr-1" aria-hidden="true"></i>{% trans 'Τρέχον έγγραφο αίτησης' %}</a></p>
+          {% endif %}
           {{ form|crispy }}
           <div class="form-actions">
+            {% if application %}
+            <button type="submit" class="btn btn-primary">{% trans 'Αποθήκευση αλλαγών' %}</button>
+            <a class="btn btn-link" href="{% url 'applications:application_detail' application.pk %}">{% trans 'Ακύρωση' %}</a>
+            {% else %}
             <button type="submit" class="btn btn-primary">{% trans 'Υποβολή αίτησης' %}</button>
             <a class="btn btn-link" href="{% url 'applications:program_detail' program.pk %}">{% trans 'Ακύρωση' %}</a>
+            {% endif %}
           </div>
         </form>
       </div>

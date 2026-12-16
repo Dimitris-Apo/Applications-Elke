@@ -143,6 +143,82 @@ def apply(request, pk):
 
     return render(request, 'applications/apply.html', context = {'program' : program, 'form' : form})
 
+class ApplicationLocked(Exception):
+    """
+    The review of the application started while the candidate had it open
+    """
+
+def lock_application(pk):
+    """
+    Read the application again and keep ELKE from changing it until the
+    transaction ends, so a change of status and a change by the candidate
+    never cross
+    """
+    return Application.objects.select_for_update().get(pk = pk)
+
+@login_required
+def applicationEdit(request, pk):
+    application = get_object_or_404(Application.objects.select_related('program'), pk = pk, candidate = request.user)
+    if not application.can_be_edited:
+        messages.warning(request, _('Η αίτηση δεν μπορεί πλέον να αλλάξει.'))
+        return redirect('applications:application_detail', pk = pk)
+
+    # The form puts a new upload in its place before it is saved
+    old_document = application.application_document.name
+    form = applicationForm(request.POST or None, request.FILES or None, instance = application, candidate = request.user)
+    if request.method == 'POST' and form.is_valid():
+        try:
+            with transaction.atomic():
+                if not lock_application(pk).can_be_edited:
+                    raise ApplicationLocked
+                form.save()
+                application.update_copies(form.chosen_qualifications())
+        except ApplicationLocked:
+            messages.warning(request, _('Η αίτηση δεν μπορεί πλέον να αλλάξει.'))
+            return redirect('applications:application_detail', pk = pk)
+        except OSError:
+            logger.exception('Could not change the qualifications of application %s' %pk)
+            if application.application_document.name != old_document:
+                discard_saved_file(application.application_document)
+            messages.error(request, _('Δεν ήταν δυνατή η αντιγραφή των αρχείων των προσόντων σας. Οι αλλαγές δεν αποθηκεύτηκαν, δοκιμάστε ξανά.'))
+            return redirect('applications:application_edit', pk = pk)
+
+        if application.application_document.name != old_document:
+            application.application_document.storage.delete(old_document)
+        logger.info('User %s changed application %s' %(request.user.username, pk))
+        messages.success(request, _('Οι αλλαγές στην αίτησή σας αποθηκεύτηκαν.'))
+        return redirect('applications:application_detail', pk = pk)
+
+    return render(request, 'applications/apply.html', context = {
+        'program' : application.program, 'application' : application, 'form' : form})
+
+@login_required
+def applicationDelete(request, pk):
+    """
+    The candidate withdraws the application. ELKE deletes applications only
+    from the Django admin site
+    """
+    application = get_object_or_404(Application.objects.select_related('program'), pk = pk, candidate = request.user)
+    if not application.can_be_deleted:
+        messages.warning(request, _('Η αίτηση δεν μπορεί πλέον να διαγραφεί.'))
+        return redirect('applications:application_detail', pk = pk)
+
+    if request.method == 'POST':
+        with transaction.atomic():
+            locked = lock_application(pk)
+            deleted = locked.can_be_deleted
+            if deleted:
+                locked.delete()
+        if not deleted:
+            messages.warning(request, _('Η αίτηση δεν μπορεί πλέον να διαγραφεί.'))
+            return redirect('applications:application_detail', pk = pk)
+
+        logger.info('User %s deleted application %s to program %s' %(request.user.username, pk, application.program.code))
+        messages.success(request, _('Η αίτησή σας διαγράφηκε.'))
+        return redirect('applications:my_applications')
+
+    return render(request, 'applications/application_delete.html', context = {'application' : application})
+
 @login_required
 def portfolio(request):
     """
@@ -288,18 +364,6 @@ def manageDetail(request, pk):
         'application' : application, 'documents' : attached_documents(application), 'form' : form,
         'evaluations' : application.evaluations.select_related('evaluator'),
         'evaluators' : application.program.evaluators.order_by('last_name', 'first_name', 'email')})
-
-@elke_required
-def manageDelete(request, pk):
-    application = get_object_or_404(Application.objects.select_related('program', 'candidate'), pk = pk)
-
-    if request.method == 'POST':
-        logger.info('User %s deleted application %s of %s' %(request.user.username, application.pk, application.candidate.email))
-        application.delete()
-        messages.success(request, _('Η αίτηση διαγράφηκε.'))
-        return redirect('applications:manage_list')
-
-    return render(request, 'applications/manage_delete.html', context = {'application' : application})
 
 @elke_required
 def managePrograms(request):

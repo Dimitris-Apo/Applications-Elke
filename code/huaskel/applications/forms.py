@@ -1,6 +1,7 @@
 from accounts.models import EVALUATOR_GROUP
 from django import forms
 from django.contrib.auth import get_user_model
+from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 from .models import (Application, Evaluation, LanguageCertificate, Program, Publication,
                      SeminarCertificate, StudyCertificate)
@@ -66,10 +67,17 @@ def qualification_field(model, required = False):
     return forms.ModelMultipleChoiceField(model.objects.none(), required = required, widget = forms.CheckboxSelectMultiple,
                                           label = model._meta.verbose_name_plural)
 
+def qualification_label(item):
+    # Unticking such a copy removes the qualification from the application for good
+    if item.application_id and item.source_id is None:
+        return '%s (%s)' % (item, _('δεν υπάρχει πλέον στα προσόντα σας'))
+    return str(item)
+
 class applicationForm(forms.ModelForm):
     """
-    Form for applying to a programme, the candidate only picks from his or
-    her own qualifications and the application keeps a copy of each one
+    Form for applying to a programme and for changing an application. The
+    candidate picks from his or her own qualifications and the application
+    keeps a copy of each one
     """
     study_certificates = qualification_field(StudyCertificate, required = True)
     seminar_certificates = qualification_field(SeminarCertificate)
@@ -82,14 +90,35 @@ class applicationForm(forms.ModelForm):
     class Meta:
         model = Application
         fields = ['application_document', 'comments']
-        widgets = {'comments': forms.Textarea(attrs = {'rows': 4})}
+        widgets = {
+            # The default widget links to the stored file, which is only served through the views
+            'application_document': forms.FileInput,
+            'comments': forms.Textarea(attrs = {'rows': 4}),
+        }
 
     def __init__(self, *args, candidate, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['study_certificates'].queryset = candidate.studycertificates.portfolio()
-        self.fields['seminar_certificates'].queryset = candidate.seminarcertificates.portfolio()
-        self.fields['publications'].queryset = candidate.publications.portfolio()
-        self.fields['language_certificates'].queryset = candidate.languagecertificates.portfolio()
+        application = self.instance if self.instance.pk else None
+        if application:
+            # The current document stays unless a new one is uploaded
+            self.fields['application_document'].required = False
+            self.fields['application_document'].help_text = _('Αφήστε το κενό για να κρατήσετε το τρέχον έγγραφο.')
+
+        for name in self.QUALIFICATIONS:
+            field = self.fields[name]
+            model = field.queryset.model
+            entries = model.objects.portfolio().filter(candidate = candidate)
+            field.label_from_instance = qualification_label
+            if application is None:
+                field.queryset = entries
+                continue
+
+            # The copies of the application stand in for the entries they came from
+            copies = list(model.objects.filter(application = application))
+            sources = [copy.source_id for copy in copies if copy.source_id]
+            field.queryset = model.objects.filter(
+                Q(pk__in = entries.exclude(pk__in = sources)) | Q(application = application))
+            field.initial = [copy.pk for copy in copies]
 
     def chosen_qualifications(self):
         return [item for name in self.QUALIFICATIONS for item in self.cleaned_data[name]]
